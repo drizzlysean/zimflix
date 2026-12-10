@@ -1,0 +1,27 @@
+'use client';
+import { useState } from 'react';
+import { AnimatePresence,motion } from 'framer-motion';
+import { Bot, MessageCircle, X, Send, Sparkles } from 'lucide-react';
+import { BrandMark } from './brand-mark';
+type Message={role:'bot'|'user';text:string};
+function answer(q:string){const s=q.toLowerCase();
+ if(/when|launch|release|available/.test(s))return 'We’re building Zimflix now and opening access in stages. Join the waitlist and we’ll share launch news, early previews and product updates by email.';
+ if(/study|zimsec|cambridge|education|school|exam/.test(s))return 'Zimflix Study is planned for Zimbabwean learners, with curriculum paths for ZIMSEC and Cambridge, subject-based lessons, revision resources and progress tools.';
+ if(/music|podcast|film|movie|series|entertainment/.test(s))return 'Zimflix Play, Music and Voices will bring Zimbabwean films, series, music, podcasts and creator-led stories together in one place.';
+ if(/creator|upload|earn|monet|advert/.test(s))return 'Creators will be able to build a profile, publish eligible videos and audio, understand their audience, and access monetisation features as the platform rolls out.';
+ if(/market|shop|sell|product/.test(s))return 'Zimflix Market is planned as a local discovery and shopping experience where verified Zimbabwean sellers can showcase products and connect with buyers.';
+ if(/language|shona|ndebele|english/.test(s))return 'The experience is English-first, with Shona and isiNdebele woven into greetings, discovery, reactions and selected interface moments. Your content preferences can be different from your interface language.';
+ if(/data|econet|netone|telecel|cheap/.test(s))return 'We’re designing for mobile-first use: adjustable quality, data-saver playback and audio-first listening. Special network bundles would require agreements with operators.';
+ return 'Zimflix is a Zimbabwe-centred home for entertainment, music, podcasts, learning and creators—with a local marketplace planned too. Ask me about Study, creators, streaming, languages or the launch.';
+}
+export function ChatWidget(){const [open,setOpen]=useState(false);const [input,setInput]=useState('');const [messages,setMessages]=useState<Message[]>([{role:'bot',text:'Hey! 👋 I’m the Zimflix guide. Ask me what we’re building.'}]);
+ function send(text=input){if(!text.trim())return;setMessages(m=>[...m,{role:'user',text:text.trim()},{role:'bot',text:answer(text)}]);setInput('')}
+ return <><button aria-label="Ask Zimflix" onClick={()=>setOpen(true)} style={{position:'fixed',right:24,bottom:24,zIndex:60,width:58,height:58,borderRadius:20,border:'1px solid #9bf76a88',background:'linear-gradient(145deg,#0b6b36,#042d1a)',color:'#b9ff8d',boxShadow:'0 12px 38px #002d1760',display:'grid',placeItems:'center',cursor:'pointer'}}><MessageCircle size={24}/><span style={{position:'absolute',top:-4,right:-4,width:13,height:13,borderRadius:20,background:'var(--lime)',border:'2px solid var(--paper)'}}/></button>
+ <AnimatePresence>{open&&<motion.div initial={{opacity:0,y:24,scale:.96}} animate={{opacity:1,y:0,scale:1}} exit={{opacity:0,y:20,scale:.96}} transition={{duration:.22}} style={{position:'fixed',right:24,bottom:94,zIndex:70,width:'min(370px,calc(100vw - 32px))',height:490,maxHeight:'70vh',background:'var(--card)',border:'1px solid var(--line)',borderRadius:24,boxShadow:'0 24px 90px #001d1250',display:'flex',flexDirection:'column',overflow:'hidden'}}>
+  <div style={{background:'linear-gradient(120deg,#052e1a,#086b36)',color:'white',padding:17,display:'flex',alignItems:'center',gap:11}}><BrandMark size={36}/><div style={{flex:1}}><strong style={{fontSize:14}}>Ask Zimflix</strong><div style={{fontSize:10,color:'#c0e9bd'}}>Your guide to what’s coming</div></div><button onClick={()=>setOpen(false)} aria-label="Close chat" style={{background:'transparent',border:0,color:'white',cursor:'pointer'}}><X size={18}/></button></div>
+  <div style={{padding:14,display:'flex',gap:7,flexWrap:'wrap',borderBottom:'1px solid var(--line)'}}>{['What is Zimflix?','Tell me about Study','How can creators earn?'].map(x=><button key={x} onClick={()=>send(x)} style={{fontSize:10,padding:'7px 9px',borderRadius:99,border:'1px solid var(--line)',background:'var(--soft)',color:'var(--ink)',cursor:'pointer'}}>{x}</button>)}</div>
+  <div style={{padding:14,display:'flex',flexDirection:'column',gap:11,overflowY:'auto',flex:1}}>{messages.map((m,i)=><div key={i} style={{alignSelf:m.role==='user'?'flex-end':'flex-start',maxWidth:'88%',padding:'11px 13px',borderRadius:m.role==='user'?'15px 15px 4px 15px':'15px 15px 15px 4px',background:m.role==='user'?'#0b7139':'var(--soft)',color:m.role==='user'?'white':'var(--ink)',fontSize:12,lineHeight:1.55}}>{m.role==='bot'&&<Sparkles size={12} style={{display:'inline',marginRight:5,color:'var(--emerald)'}}/>}{m.text}</div>)}</div>
+  <form onSubmit={e=>{e.preventDefault();send()}} style={{padding:12,borderTop:'1px solid var(--line)',display:'flex',gap:7}}><input value={input} onChange={e=>setInput(e.target.value)} placeholder="Ask about Zimflix..." className="input" style={{fontSize:12,padding:'12px 13px'}}/><button className="btn btn-primary" aria-label="Send message" style={{padding:12}}><Send size={16}/></button></form>
+  <div style={{padding:'0 14px 10px',fontSize:9,color:'var(--muted)'}}>Preview assistant · answers are based on planned features, not live support.</div>
+ </motion.div>}</AnimatePresence></>
+}
