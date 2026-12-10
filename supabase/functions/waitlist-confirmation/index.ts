@@ -19,11 +19,15 @@ Deno.serve(async (req: Request) => {
   const expected = Deno.env.get("WAITLIST_WEBHOOK_SECRET");
   if (expected && authHeader !== `Bearer ${expected}`) return new Response("Unauthorized", { status: 401, headers: cors });
 
-  let payload: any;
+  let payload: {
+    record?: { email?: unknown; name?: unknown };
+    email?: unknown;
+    name?: unknown;
+  } | null;
   try { payload = await req.json(); } catch { return new Response("Invalid JSON", { status: 400, headers: cors }); }
-  const row = payload?.record ?? payload;
-  const email = typeof row?.email === "string" ? row.email.trim().toLowerCase() : "";
-  const name = typeof row?.name === "string" && row.name.trim() ? row.name.trim() : "there";
+  const source = payload?.record ?? payload;
+  const email = typeof source?.email === "string" ? source.email.trim().toLowerCase() : "";
+  const name = typeof source?.name === "string" && source.name.trim() ? source.name.trim() : "there";
   if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return new Response("Invalid email", { status: 400, headers: cors });
 
   const response = await fetch("https://api.resend.com/emails", {
