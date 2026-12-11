@@ -75,7 +75,7 @@ export default async function SellerPage({ params }: { params: Promise<{ slug: s
               image={product.image_url}
               kind="square"
               meta={<span>{product.currency} {(product.price_cents / 100).toFixed(2)}</span>}
-              badge="No checkout"
+              badge="Local product"
             />
           ))}
         </div>

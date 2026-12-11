@@ -4,7 +4,7 @@ import { LegalDoc } from '@/components/legal';
 
 export const metadata: Metadata = {
   title: 'Content guidelines',
-  description: 'Draft Zimflix content guidelines for creators, moderators and audiences.',
+  description: 'Zimflix content guidelines for creators, moderators and audiences.',
 };
 
 export default function ContentGuidelinesPage() {
@@ -16,9 +16,9 @@ export default function ContentGuidelinesPage() {
     >
       <h2>1. Purpose</h2>
       <p>
-        Zimflix aims to host Zimbabwean stories, sound and learning without becoming a vector for harm. These draft
-        guidelines apply to titles, shorts, music, podcasts, sport recordings, lessons, comments, profiles and future
-        market listings. They will be finalised before publishing opens.
+        Zimflix aims to host Zimbabwean stories, sound and learning without becoming a vector for harm. These
+        guidelines apply to titles, shorts, music, podcasts, sport recordings, lessons, comments, profiles and
+        market listings.
       </p>
 
       <h2>2. Rights and credit</h2>
@@ -70,8 +70,8 @@ export default function ContentGuidelinesPage() {
 
       <h2>7. Comments and community</h2>
       <p>
-        Comment functionality is not open on this build. When it opens, comments must follow the same prohibitions as
-        published content. We intend to provide reporting, blocking and moderation tools. Repeated serious breaches may
+        Comments, reactions and sharing follow the same prohibitions as published content. Moderation and reporting
+        tools help keep community spaces safe. Repeated serious breaches may
         lead to account suspension or removal.
       </p>
 
@@ -87,15 +87,14 @@ export default function ContentGuidelinesPage() {
       <h2>9. Enforcement</h2>
       <p>
         Enforcement may include a warning, content removal, age restriction, feature restriction, suspension or account
-        termination. Serious illegality may be referred to the relevant authority. There is no public appeals mailbox
-        configured during pre-launch; use the contact form and request a review.
+        termination. Serious illegality may be referred to the relevant authority. No separate appeals mailbox is configured; use the contact form and request a review.
       </p>
 
       <h2>10. Creator declarations</h2>
       <p>
-        Before publishing opens, creators will be required to confirm that they hold the necessary rights, that
+        Before publishing, creators must confirm that they hold the necessary rights, that
         metadata is accurate, that the work complies with these guidelines, and that they understand the takedown and
-        moderation process. Uploads are not currently accepted.
+        moderation process.
       </p>
     </LegalDoc>
   );

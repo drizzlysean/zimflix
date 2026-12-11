@@ -106,7 +106,7 @@ export function EmptyState({
 }
 
 export function UnavailableNotice({
-  title = 'Catalogue service not connected',
+  title = 'Unable to load',
   children,
   compact = false,
 }: {
@@ -119,10 +119,7 @@ export function UnavailableNotice({
       <AlertCircle size={18} aria-hidden="true" />
       <div>
         <strong>{title}</strong>
-        <p>
-          {children ??
-            'The Supabase project is inactive, so live records cannot be read. No content or engagement figures are being invented.'}
-        </p>
+        <p>{children ?? 'Check your connection and try again.'}</p>
       </div>
     </div>
   );
@@ -147,9 +144,9 @@ export function InfoNotice({
 }
 
 export function MediaUnavailable({
-  title = 'This title is not playable yet',
+  title = 'No video',
   description,
-  badge = 'No licensed media asset',
+  badge = 'No media',
   action,
 }: {
   title?: string;
@@ -169,10 +166,7 @@ export function MediaUnavailable({
       <div className="media-unavailable-copy">
         <Badge tone="outline">{badge}</Badge>
         <h3>{title}</h3>
-        <p>
-          {description ??
-            'No playable, rights-cleared media file is attached to this record. The interface will not substitute a static image or pretend that playback is working.'}
-        </p>
+        <p>{description ?? 'No playable video is attached to this record.'}</p>
         {action}
       </div>
     </div>

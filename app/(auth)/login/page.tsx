@@ -1,8 +1,7 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
-import { Info, ShieldAlert } from 'lucide-react';
+import { Info } from 'lucide-react';
 import { LoginForm } from '@/components/auth-forms';
-import { isSupabaseConfigured } from '@/lib/supabase/config';
 import { safeNextPath } from '@/lib/utils';
 
 export const metadata: Metadata = { title: 'Sign in' };
@@ -14,30 +13,13 @@ export default async function LoginPage({
 }) {
   const params = await searchParams;
   const next = safeNextPath(params.next);
-  const configured = isSupabaseConfigured;
 
   return (
     <div className="auth-page">
       <span className="eyebrow">Welcome back</span>
       <h1>Sign in to Zimflix.</h1>
-      <p className="auth-lede">
-        Use the email and password attached to your Zimflix account. Accounts are only created when the authentication
-        service is connected.
-      </p>
+      <p className="auth-lede">Sign in with the email and password attached to your Zimflix account.</p>
 
-      {!configured && (
-        <div className="notice notice-warn">
-          <ShieldAlert size={18} aria-hidden="true" />
-          <div>
-            <strong>Authentication backend unavailable</strong>
-            <p>
-              The Supabase project is not configured or reachable, so sign-in cannot complete. No credentials are
-              checked and no session is created. The form remains visible so the flow can be tested once the project is
-              restored.
-            </p>
-          </div>
-        </div>
-      )}
       {params.error && (
         <div className="notice notice-warn">
           <Info size={18} aria-hidden="true" />

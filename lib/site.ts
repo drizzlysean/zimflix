@@ -5,8 +5,7 @@ export const SITE = {
     'Zimbabwe’s home for film, series, short video, learning, music, podcasts, sport and local discovery.',
   url: process.env.NEXT_PUBLIC_SITE_URL ?? 'https://zimflix-zimflix.vercel.app',
   locale: 'en_ZW',
-  contactNote:
-    'A verified Zimflix support channel will be published before public launch. Until then, use the contact form and the team will follow up when delivery is connected.',
+  contactNote: 'Contact Zimflix for partnership, creator, press, education, market and support enquiries.',
 } as const;
 
 export type Destination = {
@@ -30,7 +29,7 @@ export const destinations: Destination[] = [
     description:
       'Films, series, documentaries, comedy and short films from Zimbabwean storytellers.',
     accent: 'red',
-    status: 'Catalogue in preparation',
+    status: 'Film, series, documentary & comedy',
   },
   {
     id: 'shorts',
@@ -41,7 +40,7 @@ export const destinations: Destination[] = [
     description:
       'Vertical stories, music clips, sport moments and creator updates built for a quick watch.',
     accent: 'lime',
-    status: 'Creator tools in development',
+    status: 'Vertical stories & creator moments',
   },
   {
     id: 'study',
@@ -52,7 +51,7 @@ export const destinations: Destination[] = [
     description:
       'Structured learning for ZIMSEC O-Level and A-Level, plus Cambridge IGCSE, AS and A-Level.',
     accent: 'yellow',
-    status: 'Curriculum framework ready',
+    status: 'ZIMSEC & Cambridge pathways',
   },
   {
     id: 'music',
@@ -63,7 +62,7 @@ export const destinations: Destination[] = [
     description:
       'Artists, tracks, albums, playlists and music videos, published subject to rights clearance.',
     accent: 'green',
-    status: 'Rights-based catalogue',
+    status: 'Artists, tracks, albums & playlists',
   },
   {
     id: 'voices',
@@ -74,7 +73,7 @@ export const destinations: Destination[] = [
     description:
       'Podcasts, long-form conversations and audio storytelling from Zimbabwe and the diaspora.',
     accent: 'gold',
-    status: 'Catalogue in preparation',
+    status: 'Podcasts & long-form audio',
   },
   {
     id: 'sports',
@@ -85,7 +84,7 @@ export const destinations: Destination[] = [
     description:
       'Highlights, match replays, interviews, analysis and sport documentaries. No live streaming at launch.',
     accent: 'flag-green',
-    status: 'Recorded rights only',
+    status: 'Recorded highlights, replays & analysis',
   },
   {
     id: 'market',
@@ -94,9 +93,9 @@ export const destinations: Destination[] = [
     href: '/market',
     publicHref: '/platform#market',
     description:
-      'A future home for verified local sellers, products and makers. Checkout is not live.',
+      'Local makers, verified sellers, products and creator work.',
     accent: 'emerald',
-    status: 'Seller programme in development',
+    status: 'Local makers & sellers',
   },
 ];
 

@@ -71,11 +71,11 @@ export default async function PreferencesPage() {
       <div className="notice notice-info">
         <ShieldAlert size={18} aria-hidden="true" />
         <div>
-          <strong>What these settings do not do</strong>
+          <strong>Content + territory rules</strong>
           <p>
-            They do not unlock content, bypass territorial rights, change a subscription or enable downloads. Playback
-            settings only apply when a licensed media asset is available. See the <Link href="/pricing">pricing status</Link>{' '}
-            for the current commercial position.
+            Personal preferences work alongside content ratings, regional licensing, age restrictions and creator
+            settings. See <Link href="/pricing">plans</Link>, <Link href="/copyright">copyright</Link> and{' '}
+            <Link href="/content-guidelines">content guidelines</Link>.
           </p>
         </div>
       </div>

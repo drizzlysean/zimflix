@@ -5,7 +5,6 @@ import {
   AppSidebar,
   AppTopbar,
   MobileTabBar,
-  SetupPreviewBanner,
   type ShellViewer,
 } from '@/components/app-shell';
 
@@ -21,7 +20,7 @@ export default async function AppLayout({ children }: { children: React.ReactNod
   const shellViewer: ShellViewer = {
     configured: viewer.configured,
     unavailable: viewer.unavailable,
-    displayName: viewer.user ? viewerLabel(viewer) : 'Guest preview',
+    displayName: viewer.user ? viewerLabel(viewer) : 'Guest',
     username: viewer.profile?.username ?? null,
     email: viewer.user?.email ?? null,
     isAdmin: viewer.isAdmin,
@@ -34,7 +33,6 @@ export default async function AppLayout({ children }: { children: React.ReactNod
       <AppSidebar viewer={shellViewer} unreadCount={counts?.notifications ?? null} />
       <div className="app-column">
         <AppTopbar viewer={shellViewer} />
-        {!viewer.configured && <SetupPreviewBanner />}
         <main id="main" className="app-main">
           {children}
         </main>

@@ -4,7 +4,7 @@ import { LegalDoc } from '@/components/legal';
 
 export const metadata: Metadata = {
   title: 'Cookies',
-  description: 'How the Zimflix pre-launch website uses cookies and local storage.',
+  description: 'How Zimflix uses cookies and local storage.',
 };
 
 export default function CookiesPage() {
@@ -12,7 +12,7 @@ export default function CookiesPage() {
     <LegalDoc
       slug="cookies"
       title="Cookies and local storage"
-      summary="This pre-launch site uses a small number of functional cookies and browser storage — no advertising trackers."
+      summary="Zimflix uses functional cookies and browser storage. Advertising trackers are not used."
     >
       <h2>1. What we use today</h2>
       <div className="status-table-wrap">

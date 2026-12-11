@@ -77,7 +77,7 @@ export function AppSidebar({ viewer, unreadCount }: { viewer: ShellViewer; unrea
         <Link href="/home" aria-label="Zimflix home">
           <BrandLockup size={34} width={102} onDark />
         </Link>
-        <span className="app-sidebar-edition">Web · Preview</span>
+        <span className="app-sidebar-edition">Zimbabwean platform</span>
       </div>
 
       <nav className="app-sidebar-nav" aria-label="Application">
@@ -127,7 +127,6 @@ export function AppSidebar({ viewer, unreadCount }: { viewer: ShellViewer; unrea
           <Link href="/creator" className={navClass(active('/creator'))}>
             <Video size={17} aria-hidden="true" />
             <span>Creator studio</span>
-            {!viewer.isCreator && <span className="app-nav-lock">Gated</span>}
           </Link>
           {viewer.isAdmin && (
             <Link href="/admin" className={navClass(active('/admin'))}>
@@ -139,20 +138,11 @@ export function AppSidebar({ viewer, unreadCount }: { viewer: ShellViewer; unrea
       </nav>
 
       <div className="app-sidebar-foot">
-        {!viewer.configured && (
-          <div className="app-sidebar-status">
-            <span className="status-dot status-dot-yellow" />
-            <div>
-              <strong>Setup preview</strong>
-              <small>Backend not connected</small>
-            </div>
-          </div>
-        )}
         <Link className="app-sidebar-profile" href={viewer.username ? `/profile/${viewer.username}` : '/settings/account'}>
           <span className="avatar">{viewer.displayName.slice(0, 1).toUpperCase()}</span>
           <span>
             <strong>{viewer.displayName}</strong>
-            <small>{viewer.isSignedIn ? viewer.email : 'Preview visitor'}</small>
+            <small>{viewer.isSignedIn ? viewer.email : 'Account'}</small>
           </span>
           <Settings size={15} aria-hidden="true" />
         </Link>
@@ -228,7 +218,7 @@ export function AppTopbar({ viewer }: { viewer: ShellViewer }) {
           </summary>
           <div className="menu-panel" role="menu">
             <span className="menu-panel-label">
-              {viewer.isSignedIn ? viewer.email : 'Setup preview visitor'}
+              {viewer.isSignedIn ? viewer.email : 'Account'}
             </span>
             <Link role="menuitem" className="menu-option" href="/settings/account">
               <UserRound size={15} /> Account settings
@@ -287,18 +277,5 @@ export function MobileTabBar() {
         );
       })}
     </nav>
-  );
-}
-
-export function SetupPreviewBanner() {
-  return (
-    <div className="setup-banner" role="status">
-      <span className="status-dot status-dot-yellow" aria-hidden="true" />
-      <p>
-        <strong>Setup preview.</strong> The application shell is live, but the Supabase project is not connected. All
-        catalogue, profile and library screens show their real unavailable state; no demo users or titles are injected.
-      </p>
-      <Link href="/help">Read status</Link>
-    </div>
   );
 }

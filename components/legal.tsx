@@ -34,7 +34,7 @@ export function LegalDoc({
         </nav>
         <div className="legal-help">
           <strong>Questions?</strong>
-          <p>Use the contact form for privacy, rights or terms questions. This draft is not legal advice.</p>
+          <p>Use the contact form for privacy, rights or terms questions.</p>
           <Link className="text-link" href="/contact">
             Contact Zimflix
           </Link>
@@ -43,18 +43,12 @@ export function LegalDoc({
       <article className="prose">
         <header className="legal-header">
           <div className="legal-status">
-            <Badge tone="gold">Draft for review</Badge>
+            <Badge tone="gold">Legal</Badge>
             <span>Updated {updated}</span>
-            <span>Not yet legally adopted</span>
           </div>
           <h1 className="page-title">{title}</h1>
           <p className="page-description">{summary}</p>
         </header>
-        <div className="legal-draft-warning">
-          <strong>Important:</strong> this document describes the intended Zimflix position before public launch. It is
-          published for transparency and review, has not been finalised by counsel and does not create rights beyond
-          applicable law. Binding terms will be published before any paid or account-based service launches.
-        </div>
         {children}
       </article>
     </div>

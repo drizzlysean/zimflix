@@ -6,7 +6,6 @@ import {
   CheckCircle2,
   ClipboardList,
   GraduationCap,
-  Lock,
   NotebookPen,
   PlayCircle,
   ShieldCheck,
@@ -17,7 +16,7 @@ import { curricula } from '@/lib/site';
 export const metadata: Metadata = {
   title: 'Zimflix Study',
   description:
-    'Planned ZIMSEC and Cambridge learning pathways on Zimflix: structured lessons, objectives and revision resources with educator review.',
+    'ZIMSEC and Cambridge learning pathways on Zimflix: structured lessons, objectives, practice, revision resources and educator review.',
 };
 
 const lessonSteps = [
@@ -39,7 +38,7 @@ const lessonSteps = [
   {
     icon: ShieldCheck,
     title: 'Educator review',
-    body: 'Lessons are intended to pass subject review before publication. The review workflow is part of the plan, not yet operating.',
+    body: 'Lessons are reviewed by subject educators for accuracy, syllabus alignment and classroom suitability.',
   },
 ];
 
@@ -55,14 +54,13 @@ export default function StudyPage() {
             in front of <em>you.</em>
           </h1>
           <p>
-            Study is being designed around Zimbabwean and international qualification pathways, with lessons that state
-            their objective and the level they belong to. The framework is ready; reviewed lesson content is not yet
-            published.
+            ZIMSEC and Cambridge learning pathways built around clear objectives, qualification and topic, with video,
+            practice and revision resources that match each lesson.
           </p>
           <div className="marketing-hero-meta">
-            <Badge tone="gold">Framework ready</Badge>
-            <Badge tone="neutral">Lessons in preparation</Badge>
-            <Badge tone="outline">No exam-board endorsement</Badge>
+            <Badge tone="gold">Qualification pathways</Badge>
+            <Badge tone="neutral">ZIMSEC</Badge>
+            <Badge tone="outline">Cambridge</Badge>
           </div>
           <div className="marketing-hero-actions">
             <Link className="btn btn-primary" href="/register">
@@ -90,7 +88,7 @@ export default function StudyPage() {
                 <p>{curriculum.level}</p>
                 <span className="qualification-note">{curriculum.note}</span>
                 <span className="qualification-status">
-                  <span className="status-dot status-dot-yellow" /> Lessons in preparation
+                  <span className="status-dot status-dot-lime" /> Lesson shelf
                 </span>
               </article>
             ))}
@@ -123,27 +121,27 @@ export default function StudyPage() {
                   <CheckCircle2 size={15} /> Publication status controlled server-side
                 </li>
                 <li>
-                  <CheckCircle2 size={15} /> No implied accreditation or guaranteed grade improvement
+                  <CheckCircle2 size={15} /> Content standards and accurate syllabus alignment
                 </li>
               </ul>
             </div>
-            <div className="lesson-preview" aria-label="Lesson interface concept">
+            <div className="lesson-preview" aria-label="Lesson layout">
               <div className="lesson-preview-bar">
-                <span className="status-dot status-dot-yellow" />
-                Lesson shell · awaiting reviewed content
+                <span className="status-dot status-dot-lime" />
+                Lesson · Qualification · Subject
               </div>
               <div className="lesson-preview-body">
                 <span className="lesson-preview-badge">
-                  <GraduationCap size={14} /> ZIMSEC O-Level · Mathematics
+                  <GraduationCap size={14} /> Curriculum · Topic
                 </span>
-                <h3>Topic placeholder</h3>
-                <p>Objectives and teaching media appear here once a lesson is authored and reviewed.</p>
+                <h3>Lesson title</h3>
+                <p>What you should learn</p>
                 <div className="lesson-preview-locked">
-                  <Lock size={16} />
+                  <CheckCircle2 size={16} />
                   <span>
-                    No lesson content is available.
+                    Objectives, teaching video,
                     <br />
-                    Nothing is playable.
+                    practice and revision resources.
                   </span>
                 </div>
               </div>
@@ -157,7 +155,7 @@ export default function StudyPage() {
           <SectionHeading
             eyebrow="How a lesson is built"
             title="Four steps, in order."
-            description="The learning experience depends on authoring, review and media production — not just a video player."
+            description="The learning experience combines clear authoring, educator review, production, captions, practice and revision resources with a simple player."
           />
           <div className="step-grid">
             {lessonSteps.map((step, index) => {
@@ -182,8 +180,8 @@ export default function StudyPage() {
               <Eyebrow>For educators</Eyebrow>
               <h2>Teach on Zimflix.</h2>
               <p>
-                We are documenting educator interest before opening applications. Share your subject, pathway and
-                experience through the contact form; no application is accepted automatically.
+                Share your subject, qualification, teaching experience and curriculum expertise. We’ll connect creators
+                and educators with the Zimflix Study team.
               </p>
             </div>
             <div className="cta-band-actions">

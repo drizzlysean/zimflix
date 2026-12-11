@@ -208,8 +208,7 @@ export function ProfileForm({
         <div>
           <h2>Public profile</h2>
           <p>
-            Your username appears in your profile URL. Avatar uploads are not enabled in this build; the approved
-            fallback initial is shown instead.
+            Your username appears in your profile URL. Keep your profile details accurate.
           </p>
         </div>
       </div>
@@ -450,7 +449,7 @@ export function AccountPreferencesForm({ initial }: { initial: AccountPreference
           <label className="setting-toggle">
             <span>
               <strong>Product updates</strong>
-              <small>Occasional pre-launch and service updates.</small>
+              <small>Product + creator updates.</small>
             </span>
             <input type="checkbox" name="email_product_updates" defaultChecked={initial.email_product_updates} />
             <span className="switch" aria-hidden="true" />

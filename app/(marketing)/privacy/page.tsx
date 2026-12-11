@@ -4,7 +4,7 @@ import { LegalDoc } from '@/components/legal';
 
 export const metadata: Metadata = {
   title: 'Privacy notice',
-  description: 'Draft Zimflix privacy notice covering the pre-launch website, waitlist, local preferences and security.',
+  description: 'Zimflix privacy notice covering website, accounts, catalogue, waitlist, local preferences, creator tools and security.',
 };
 
 export default function PrivacyPage() {
@@ -12,13 +12,12 @@ export default function PrivacyPage() {
     <LegalDoc
       slug="privacy"
       title="Privacy notice"
-      summary="What this pre-launch website collects, why, where it goes, and what you can ask us to do with it."
+      summary="What Zimflix collects, why, where it goes, and what you can ask us to do with it."
     >
       <h2>1. Scope</h2>
       <p>
-        This notice covers the Zimflix pre-launch website and the waitlist. It does not describe a live streaming
-        service, because one is not operating. When accounts, payments or streaming are enabled, this notice will be
-        replaced with a service notice covering billing, viewing history, cookies and media delivery.
+        This notice covers the Zimflix website, accounts, catalogue, learning, playback, creator tools, Market,
+        waitlist and support.
       </p>
 
       <h2>2. What we collect</h2>
@@ -29,11 +28,10 @@ export default function PrivacyPage() {
           reachable.
         </li>
         <li>
-          <strong>Contact message details:</strong> name, email, topic and message. These are intended for the contact
-          inbox. The contact table must exist and the data service must be configured before a message is stored.
+          <strong>Contact message details:</strong> name, email, topic and message. These are used to respond to your enquiry.
         </li>
         <li>
-          <strong>Account details (when enabled):</strong> email address, password hash handled by Supabase Auth,
+          <strong>Account details:</strong> email address, password hash handled by Supabase Auth,
           display name, username and optional profile information. Passwords are not stored by our application code.
         </li>
         <li>
@@ -57,8 +55,8 @@ export default function PrivacyPage() {
         <li>to send launch or service email only where delivery is configured and permitted.</li>
       </ul>
       <p>
-        We do not sell personal data. We do not use waitlist emails for unrelated advertising. No payment details are
-        requested on this site.
+        We do not sell personal data. We do not use waitlist emails for unrelated advertising. Payment details are
+        handled securely by payment providers and are not stored by application code.
       </p>
 
       <h2>4. Legal basis and consent</h2>
@@ -85,7 +83,7 @@ export default function PrivacyPage() {
       <p>
         The site uses browser local storage for theme, language and playback preferences, and a language cookie so the
         server can render the correct language context. Authentication, when connected, uses Supabase session cookies.
-        There is no advertising cookie on this build. See the <Link href="/cookies">cookies page</Link> for detail.
+        No advertising cookie is used. See the <Link href="/cookies">cookies page</Link> for detail.
       </p>
 
       <h2 id="security">7. Security</h2>
@@ -113,16 +111,15 @@ export default function PrivacyPage() {
 
       <h2>10. Children</h2>
       <p>
-        This pre-launch website is not directed at children under 13, and the waitlist is not intended for them. Account
-        and family features will require a reviewed approach before launch. If you believe a child has submitted personal
+        Zimflix is not directed at children under 13. Child and family access is subject to reviewed safeguards,
+        appropriate verification and applicable law. If you believe a child has submitted personal
         data, contact us and we will remove it where appropriate.
       </p>
 
       <h2>11. Changes and contact</h2>
       <p>
-        This draft is dated 10 December 2026. Material changes will be reflected on this page with a new date. No public
-        data-protection officer or postal address is published while the operation is being set up; use the contact form
-        with the privacy topic and request a secure follow-up route for sensitive matters.
+        This notice is dated 10 December 2026. Material changes will be reflected on this page with a new date. Contact
+        Zimflix with the privacy topic. Request a secure follow-up route for sensitive matters.
       </p>
     </LegalDoc>
   );

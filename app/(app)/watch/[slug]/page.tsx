@@ -202,11 +202,8 @@ export default async function WatchPage({
                   </Link>
                 </div>
                 <div className="watch-side-card">
-                  <h2>Comments are not open</h2>
-                  <p>
-                    Comment and report schemas exist, but community tools are not enabled in this build. No comments are
-                    displayed or invented.
-                  </p>
+                  <h2>Share</h2>
+                  <p>Copy a link or share this title with your audience.</p>
                 </div>
               </aside>
             </div>

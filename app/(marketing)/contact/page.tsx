@@ -1,13 +1,13 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
-import { Clock3, Mail, MapPin, MessageSquare, ShieldCheck } from 'lucide-react';
+import { Mail, MapPin, MessageSquare, ShieldCheck } from 'lucide-react';
 import { ContactForm } from '@/components/contact-form';
 import { Badge, Eyebrow, InfoNotice } from '@/components/ui';
 
 export const metadata: Metadata = {
   title: 'Contact',
   description:
-    'Contact the Zimflix team about launch interest, rights, creator programmes, market sellers, press or privacy.',
+    'Contact the Zimflix team about creator programmes, Study, rights, Market, press, privacy, support and partnerships.',
 };
 
 export default function ContactPage() {
@@ -22,13 +22,13 @@ export default function ContactPage() {
             with the <em>team.</em>
           </h1>
           <p>
-            Use this form for launch, rights, creator, study, market, press or privacy enquiries. Messages are stored for
-            follow-up only when the Zimflix contact inbox is connected; no instant response is promised.
+            Reach Zimflix about creators, educators, Study, Market, press, partnerships, rights, privacy and support.
+            Share what you are planning and we’ll route your enquiry.
           </p>
           <div className="marketing-hero-meta">
-            <Badge tone="neutral">Pre-launch team</Badge>
-            <Badge tone="outline">No phone line published</Badge>
-            <Badge tone="outline">No paid support</Badge>
+            <Badge tone="neutral">Contact team</Badge>
+            <Badge tone="outline">Creator & educator enquiries</Badge>
+            <Badge tone="outline">Rights & press</Badge>
           </div>
         </div>
       </section>
@@ -50,20 +50,12 @@ export default function ContactPage() {
               <div className="contact-info-card">
                 <Mail size={18} />
                 <h3>Email</h3>
-                <p>
-                  No public support mailbox is published while the support operation is being set up. Until it is, this
-                  form is the documented route. Do not send to addresses found in third-party listings.
-                </p>
-              </div>
-              <div className="contact-info-card">
-                <Clock3 size={18} />
-                <h3>Response times</h3>
-                <p>No service-level or response-time commitment is in force during pre-launch.</p>
+                <p>Send your enquiry through this form.</p>
               </div>
               <div className="contact-info-card">
                 <MapPin size={18} />
                 <h3>Location</h3>
-                <p>Zimflix is being built with a Zimbabwe-first focus. No public office address is claimed.</p>
+                <p>Zimflix is building with a Zimbabwe-first focus, for audiences across Zimbabwe and the diaspora.</p>
               </div>
               <div className="contact-info-card">
                 <ShieldCheck size={18} />

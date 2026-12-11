@@ -19,7 +19,6 @@ import {
   footerGroups,
   languages,
   marketingNav,
-  SITE,
   type LanguageId,
 } from '@/lib/site';
 
@@ -214,8 +213,8 @@ export function MarketingHeader() {
               <LanguageMenu />
             </div>
             <p className="mobile-sheet-note">
-              Zimflix is pre-launch. Accounts and catalogue features described here depend on the Zimflix backend being
-              connected. No content or subscription is being sold today.
+              Explore film, series, short video, Study, Music, Voices, Sports and local discovery across Zimbabwe and
+              the diaspora.
             </p>
           </div>
         </div>
@@ -237,8 +236,8 @@ export function MarketingFooter() {
               <em>Our next.</em>
             </h3>
             <p>
-              A Zimbabwe-first entertainment and learning platform in development: film, series, short video, study,
-              music, voices, sport and local discovery in one home.
+              A Zimbabwean entertainment and learning platform: film, series, short video, Study, Music, Voices, Sport
+              and local discovery in one home.
             </p>
             <FlagStripe className="footer-flag" />
           </div>
@@ -256,20 +255,19 @@ export function MarketingFooter() {
           </div>
         </div>
         <div className="footer-bottom">
-          <span>© {new Date().getFullYear()} Zimflix. Pre-launch. All rights reserved.</span>
+          <span>© {new Date().getFullYear()} Zimflix. All rights reserved.</span>
           <span className="footer-status">
-            <span className="status-dot status-dot-yellow" aria-hidden="true" />
-            Platform in development · No paid plans live
+            <span className="status-dot status-dot-lime" aria-hidden="true" />
+            Zimbabwe-first entertainment & learning
           </span>
           <span className="footer-language">
             <Globe2 size={12} aria-hidden="true" /> English · chiShona · isiNdebele
           </span>
         </div>
         <p className="footer-legal-note">
-          Zimflix is not yet a licensed streaming service. Titles, pricing, territories, device support and launch
-          timing will be published only when confirmed. See the <Link href="/pricing">pricing status</Link> and{' '}
-          <Link href="/help">help centre</Link> for current detail. Contact: use the{' '}
-          <Link href="/contact">contact form</Link>; {SITE.contactNote.toLowerCase()}
+          Zimflix brings film, series, short video, Study, Music, Voices, Sports and local discovery into one home.{' '}
+          <Link href="/contact">Contact Zimflix</Link> · <Link href="/help">Help centre</Link> ·{' '}
+          <Link href="/pricing">Pricing</Link> · <Link href="/privacy">Privacy</Link>
         </p>
       </div>
     </footer>

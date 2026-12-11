@@ -183,17 +183,14 @@ export function RegisterForm() {
             <option value="sn">chiShona — contextual interface</option>
             <option value="nd">isiNdebele — contextual interface</option>
           </select>
-          <span className="help-text">
-            Full translation is pending native-speaker validation. English is recommended for now.
-          </span>
+          <span className="help-text">Choose your preferred interface language.</span>
         </label>
       </div>
       <label className="checkbox-row">
         <input type="checkbox" name="terms" required />
         <span>
           I accept the <Link href="/terms">terms of use</Link> and acknowledge the{' '}
-          <Link href="/privacy">privacy notice</Link>. I understand Zimflix is pre-launch and no paid service is being
-          purchased.
+          <Link href="/privacy">privacy notice</Link>.
         </span>
       </label>
       {state.fieldErrors?.terms && <span className="form-error">{state.fieldErrors.terms}</span>}

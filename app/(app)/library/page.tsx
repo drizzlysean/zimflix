@@ -5,7 +5,6 @@ import { PosterCard, Rail } from '@/components/media';
 import { AccessNotice, Badge, PageHeader, UnavailableNotice } from '@/components/ui';
 import { getViewer } from '@/lib/auth/viewer';
 import { getContinueWatching, getHistory, getWatchlist, getUserLibraryCounts } from '@/lib/data/catalogue';
-import { isSupabaseConfigured } from '@/lib/supabase/config';
 
 export const metadata: Metadata = { title: 'Library' };
 
@@ -21,14 +20,10 @@ export default async function LibraryPage() {
           description="Watchlist, history and saved learning live here. A library belongs to a real account, not a browser profile."
         />
         <AccessNotice
-          title={isSupabaseConfigured ? 'Sign in to open your library' : 'Accounts are not connected'}
-          description={
-            isSupabaseConfigured
-              ? 'Your watchlist and history are private to your account and protected by row-level security. Sign in to continue.'
-              : 'The library is read-only in setup preview. No local profile is created and no sample saved titles are shown.'
-          }
-          href={isSupabaseConfigured ? '/login?next=/library' : '/help'}
-          label={isSupabaseConfigured ? 'Sign in' : 'Read setup status'}
+          title="Sign in to open your library"
+          description="Your watchlist, history, saved titles and preferences are private to your account. Sign in to continue."
+          href="/login?next=/library"
+          label="Sign in"
         />
       </div>
     );

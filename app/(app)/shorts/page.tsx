@@ -18,7 +18,7 @@ export default async function ShortsPage() {
       <PageHeader
         eyebrow="Shorts"
         title="Quick watches, clearly credited."
-        description="Vertical stories, music clips, comedy and moments. This feed only renders published short records; playback and interactions require real media and a signed-in account."
+        description="Short stories, music, comedy, sport moments and creator updates. Discover, save, share and follow creators."
         actions={
           <Link className="btn btn-secondary" href="/creator">
             <Clapperboard size={15} /> Creator studio
@@ -65,8 +65,8 @@ export default async function ShortsPage() {
         <EmptyState
           icon={<Smartphone size={28} />}
           eyebrow={result.unavailable ? 'Service unavailable' : 'No published shorts'}
-          title={result.unavailable ? 'The feed is empty because the catalogue is offline.' : 'No shorts have been published.'}
-          description="Short-form publishing is not open. Creator uploads, processing and moderation must be operational before this feed can carry real posts. It will not be filled with sample videos."
+          title={result.unavailable ? 'Shorts unavailable.' : 'New shorts coming in.'}
+          description="Discover short stories, music, comedy, sport moments and creator updates."
           action={
             <Link className="btn btn-primary" href="/browse">
               Browse long-form shell <ArrowRight size={14} />
@@ -81,11 +81,8 @@ export default async function ShortsPage() {
       )}
 
       <div className="app-footnote-block">
-        <strong>Feed behaviour</strong>
-        <p>
-          A full-screen vertical player is part of the interface plan. It is not enabled without licensed media and
-          proper playback testing. Cards here are catalogue records, not autoplaying video.
-        </p>
+        <strong>Shorts</strong>
+        <p>Discover creator videos, share links, save titles and follow creators.</p>
       </div>
     </div>
   );

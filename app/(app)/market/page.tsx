@@ -2,7 +2,7 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import { ShoppingBag, Store, Truck } from 'lucide-react';
 import { Artwork } from '@/components/media';
-import { Badge, EmptyState, InfoNotice, PageHeader, UnavailableNotice } from '@/components/ui';
+import { Badge, EmptyState, PageHeader, UnavailableNotice } from '@/components/ui';
 import { listProducts } from '@/lib/data/catalogue';
 import { formatPrice } from '@/lib/utils';
 
@@ -15,20 +15,14 @@ export default async function MarketPage() {
     <div className="app-page">
       <PageHeader
         eyebrow="Zimflix Market"
-        title="A future home for verified local makers."
-        description="Product and seller interfaces are being designed alongside the content platform. Checkout is not implemented, no order can be placed and no seller is represented as verified."
+        title="Discover local makers."
+        description="Browse products and sellers across film, music, learning, sport, local food, crafts, fashion, books, events and creator work."
         actions={
           <Link className="btn btn-secondary" href="/market/cart">
-            <ShoppingBag size={15} /> Cart status
+            <ShoppingBag size={15} /> Cart
           </Link>
         }
       />
-
-      <InfoNotice title="Commerce is not live">
-        Prices shown on catalogue records, if any, are data fields — not an offer for sale. Zimflix does not process
-        payments, hold stock or fulfil orders in this build. See the{' '}
-        <Link href="/pricing">pricing status</Link>.
-      </InfoNotice>
 
       {result.unavailable && (
         <UnavailableNotice title="Market catalogue unavailable">
@@ -48,7 +42,7 @@ export default async function MarketPage() {
                 <span className="product-stock">
                   {product.status === 'out_of_stock' ? 'Out of stock' : `${product.stock_count} in stock record`}
                 </span>
-                <Badge tone="outline">Checkout not live</Badge>
+                <Badge tone="outline">Local product</Badge>
               </div>
             </Link>
           ))}
@@ -57,8 +51,8 @@ export default async function MarketPage() {
         <EmptyState
           icon={<Store size={28} />}
           eyebrow={result.unavailable ? 'Service unavailable' : 'No products'}
-          title={result.unavailable ? 'The market shelf is offline.' : 'No market products published.'}
-          description="Seller verification, product records and server-side payments are prerequisites. No sample product, seller or review has been invented."
+          title={result.unavailable ? 'Market unavailable.' : 'No market products published.'}
+          description="Discover local makers, sellers, products and creator work across Zimbabwe and the diaspora."
           action={
             <Link className="btn btn-secondary" href="/contact">
               <Truck size={14} /> Seller enquiry

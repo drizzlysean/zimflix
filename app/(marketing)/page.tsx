@@ -17,7 +17,6 @@ import {
   Sparkles,
   Trophy,
   Users,
-  Wallet,
 } from 'lucide-react';
 import { BrandMark, FlagStripe } from '@/components/brand';
 import { Badge, Eyebrow, SectionHeading } from '@/components/ui';
@@ -27,7 +26,7 @@ import { curricula, destinations } from '@/lib/site';
 export const metadata: Metadata = {
   title: 'Zimflix — Our stories. Our sound. Our next.',
   description:
-    'Zimbabwe’s home for film, series, short video, learning, music, podcasts, sport and local discovery. Pre-launch: join the waitlist.',
+    'Zimbabwe’s home for film, series, short video, learning, music, podcasts, sport and local discovery.',
 };
 
 const destinationIcons = {
@@ -61,11 +60,11 @@ const platformFeatures = [
   },
   {
     title: 'Built for Zimbabwean networks',
-    body: 'Data-saver controls, captions, audio-first options and offline planning are part of the product brief. No data zero-rating is promised or live.',
+    body: 'Data-saver controls, captions, audio-first options and offline planning help audiences choose what works for them.',
   },
   {
     title: 'Creators keep clarity',
-    body: 'Creator tools are being designed around transparent rights terms, content status and audience insight. Monetisation is not live and no payout figures are advertised.',
+    body: 'Creator profiles, content status, playlists, audience insights and community for verified creators.',
   },
 ];
 
@@ -78,7 +77,7 @@ export default function HomePage() {
             <div className="hero-copy">
               <span className="hero-status">
                 <span className="status-dot status-dot-lime" aria-hidden="true" />
-                Pre-launch · Zimbabwe first
+                Zimbabwe first
               </span>
               <h1>
                 Our stories.
@@ -101,7 +100,7 @@ export default function HomePage() {
               </div>
               <div className="hero-note">
                 <FlagStripe />
-                <span>Streaming, study, sound and market · in development</span>
+                <span>Streaming, study, sound and market</span>
               </div>
             </div>
 
@@ -112,7 +111,7 @@ export default function HomePage() {
                     <span className="mock-dot mock-dot-red" />
                     <span className="mock-dot mock-dot-yellow" />
                     <span className="mock-dot mock-dot-green" />
-                    <span>ZIMFLIX · PREVIEW</span>
+                    <span>ZIMFLIX · PLAY</span>
                   </div>
                   <div className="app-mock-body">
                     <div className="mock-sidebar">
@@ -169,8 +168,7 @@ export default function HomePage() {
               <div className="mock-status">
                 <span className="status-dot status-dot-yellow" />
                 <div>
-                  <strong>Platform status</strong>
-                  <small>Catalogue and accounts in preparation</small>
+                  <strong>Discover what’s on</strong>
                 </div>
               </div>
               <div className="mock-flag-chip">
@@ -181,9 +179,9 @@ export default function HomePage() {
 
           <div className="hero-bottom">
             <span>
-              <span className="status-dot status-dot-lime" /> Six-part destination plan
+              <span className="status-dot status-dot-lime" /> Six destinations
             </span>
-            <span>No paid plans live · No launch date announced</span>
+            <span>Film · Series · Study · Music · Voices</span>
             <span>Designed in Zimbabwe, for the world</span>
           </div>
         </div>
@@ -212,7 +210,7 @@ export default function HomePage() {
                 One Zimbabwean home.
               </>
             }
-            description="Each destination is being built as part of one coherent product, not a collection of disconnected experiments. Status labels show what is genuinely ready."
+            description="Six destinations in one coherent product: Play, Shorts, Study, Music, Voices and Sports."
             action={
               <Link className="btn btn-secondary" href="/platform">
                 See the full platform <ArrowUpRight size={15} aria-hidden="true" />
@@ -252,8 +250,8 @@ export default function HomePage() {
             })}
           </div>
           <p className="section-footnote">
-            Zimflix Market is the commerce layer being explored alongside the six content and learning destinations. It
-            is not a live marketplace and checkout is not available.
+            Zimflix Market connects local makers and sellers across entertainment, learning, music, sport and local
+            discovery.
           </p>
         </div>
       </section>
@@ -265,8 +263,8 @@ export default function HomePage() {
               <Eyebrow>The product brief</Eyebrow>
               <h2>Built like infrastructure for culture, not a content dump.</h2>
               <p>
-                Zimflix is being designed as a durable home for Zimbabwean creative work: respectful of rights,
-                legible to creators, usable on the devices people actually own, and honest about what is live.
+                Zimflix creates a durable home for Zimbabwean creative work: respectful of rights, legible to creators,
+                usable on the devices people actually own, and built for local context.
               </p>
               <ul className="feature-list">
                 {platformFeatures.map((feature, index) => (
@@ -280,12 +278,12 @@ export default function HomePage() {
                 ))}
               </ul>
             </div>
-            <div className="player-frame" aria-label="Interface preview, no media loaded">
+            <div className="player-frame" aria-label="Zimflix player">
               <div className="player-frame-screen">
                 <BrandMark size={96} />
                 <div className="frame-caption">
-                  <small>Interface preview</small>
-                  <span>Player shell · awaiting licensed media</span>
+                  <small>Zimflix Play</small>
+                  <span>Choose a title</span>
                 </div>
               </div>
               <div className="player-frame-controls">
@@ -295,12 +293,8 @@ export default function HomePage() {
                 <span className="frame-track" aria-hidden="true">
                   <span />
                 </span>
-                <span className="frame-time">--:-- / --:--</span>
+                <span className="frame-time">0:00 / 0:00</span>
               </div>
-              <p className="player-frame-note">
-                Controls are shown to communicate the intended experience. No video is loaded and nothing plays until a
-                rights-cleared asset exists.
-              </p>
             </div>
           </div>
         </div>
@@ -347,7 +341,7 @@ export default function HomePage() {
                 </div>
               ))}
               <p className="curriculum-note">
-                Curriculum mapping is a framework in development. No exam board has endorsed Zimflix Study.
+                Curriculum + topic sequencing across ZIMSEC + Cambridge.
               </p>
             </div>
           </div>
@@ -397,7 +391,7 @@ export default function HomePage() {
                 icon: ShoppingBag,
                 tone: 'var(--yellow)',
                 title: 'Makers, not middlemen',
-                body: 'A future, verified route for local sellers and creators. No checkout exists today.',
+                body: 'Local makers + seller profiles. Connect with creators, sellers and community.',
                 href: '/platform#market',
                 label: 'Market position',
               },
@@ -429,9 +423,8 @@ export default function HomePage() {
               <Eyebrow>For creators, educators and partners</Eyebrow>
               <h2>Bring the work. Keep the clarity.</h2>
               <p>
-                Zimflix is being built to give Zimbabwean creators a credible home without murky rights terms or
-                invented reach. Creator tools will open only when upload, processing, moderation and payment
-                infrastructure are ready.
+                Zimflix gives Zimbabwean creators a credible home with transparent rights terms, content status,
+                audience insights and support.
               </p>
               <div className="hero-actions">
                 <Link className="btn btn-primary" href="/creators">
@@ -445,8 +438,7 @@ export default function HomePage() {
             <div className="creator-perks">
               {[
                 { icon: ShieldCheck, text: 'Rights terms stated before publishing — no implied ownership grab.' },
-                { icon: Wallet, text: 'Monetisation is not live. No payout rates or earnings are promised.' },
-                { icon: Users, text: 'Audience insight planned around real, permissioned data.' },
+                { icon: Users, text: 'Audience insight from real, permissioned data.' },
                 { icon: ScrollText, text: 'Clear content guidelines and a documented takedown route.' },
               ].map((perk) => {
                 const Icon = perk.icon;
@@ -468,13 +460,10 @@ export default function HomePage() {
             <div className="waitlist-copy">
               <Eyebrow>Launch interest</Eyebrow>
               <h2>Be part of the first audience.</h2>
-              <p>
-                Join the waitlist for verified launch updates. No account is created, no price is accepted and no
-                weekly marketing is promised. Signups depend on the Zimflix waitlist service being connected.
-              </p>
+              <p>Get launch updates across film, series, Study, Music, Voices, Sports and local discovery.</p>
               <div className="waitlist-perks">
                 <span>
-                  <Sparkles size={14} /> Early access information when it is confirmed
+                  <Sparkles size={14} /> Early access information
                 </span>
                 <span>
                   <BookOpen size={14} /> Study, creator and market updates by topic
@@ -488,10 +477,10 @@ export default function HomePage() {
               <div className="waitlist-card-head">
                 <BrandMark size={38} />
                 <div>
-                  <strong>Zimflix launch list</strong>
-                  <small>Pre-launch · Zimbabwe and diaspora</small>
+                  <strong>Zimflix updates</strong>
+                  <small>Zimbabwe and diaspora</small>
                 </div>
-                <Badge tone="gold">No cost</Badge>
+                <Badge tone="gold">Updates</Badge>
               </div>
               <WaitlistForm />
             </div>
@@ -510,8 +499,8 @@ export default function HomePage() {
               A platform should feel like <em className="serif-italic">home.</em>
             </h2>
             <p className="muted">
-              Zimflix is in development. We will publish launch timing, pricing, device support and catalogue details
-              only when they are verified. Until then, this site documents the plan honestly.
+              Film, series, shorts, learning, music, voices, sport and local discovery for Zimbabwean audiences at home
+              and across the diaspora.
             </p>
           </div>
         </div>

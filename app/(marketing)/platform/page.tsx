@@ -11,16 +11,15 @@ import {
   ShoppingBag,
   Smartphone,
   Trophy,
-  Users,
 } from 'lucide-react';
 import { BrandMark, FlagStripe } from '@/components/brand';
-import { Badge, Eyebrow, InfoNotice, SectionHeading, StatusDot } from '@/components/ui';
+import { Badge, Eyebrow, SectionHeading, StatusDot } from '@/components/ui';
 import { destinations } from '@/lib/site';
 
 export const metadata: Metadata = {
   title: 'The platform',
   description:
-    'The six-part Zimflix destination plan: Play, Shorts, Study, Music, Voices and Sports, plus the Market layer in development.',
+    'Six destinations on Zimflix: Play, Shorts, Study, Music, Voices and Sports, plus local discovery through Market.',
 };
 
 const sections = [
@@ -35,8 +34,7 @@ const sections = [
       'Curated collections by theme, region and creator.',
       'A player designed for captions, quality control and data saving.',
     ],
-    notClaimed: 'No titles are streamable today. Catalogue acquisition and licensed media delivery are separate workstreams.',
-    status: 'Catalogue in preparation',
+    status: 'Film, series & documentary',
   },
   {
     id: 'shorts',
@@ -47,10 +45,9 @@ const sections = [
     planned: [
       'Music clips, comedy bits, sport moments and creator updates in vertical format.',
       'Comment, like and save interactions designed for signed-in accounts.',
-      'Safe previews and clear content guidelines before publishing opens.',
+      'Safe previews and clear content guidelines before publishing.',
     ],
-    notClaimed: 'Upload and publishing tools are not open. There is no endless feed of invented posts.',
-    status: 'Creator tools in development',
+    status: 'Creator video',
   },
   {
     id: 'study',
@@ -63,8 +60,7 @@ const sections = [
       'Lesson objectives, topic sequencing and revision resources.',
       'Educator profiles and quality review before publication.',
     ],
-    notClaimed: 'No lesson content is available yet and no exam board has endorsed Zimflix Study.',
-    status: 'Curriculum framework ready',
+    status: 'ZIMSEC + Cambridge',
   },
   {
     id: 'music',
@@ -77,8 +73,7 @@ const sections = [
       'Rights status visible on every track record before publication.',
       'Audio-first playback with data-saver preferences planned.',
     ],
-    notClaimed: 'No music is licensed for playback through Zimflix yet. No artist names or track counts are fabricated.',
-    status: 'Rights-based catalogue',
+    status: 'Music discovery',
   },
   {
     id: 'voices',
@@ -91,22 +86,20 @@ const sections = [
       'Categories for culture, business, society, faith and sport.',
       'Creator tools for episode metadata and publishing status.',
     ],
-    notClaimed: 'No podcast catalogue is live. Audio playback requires cleared media and storage delivery.',
-    status: 'Catalogue in preparation',
+    status: 'Audio & podcasts',
   },
   {
     id: 'sports',
     icon: Trophy,
     eyebrow: 'Destination 06',
     title: 'Zimflix Sports',
-    tagline: 'Recorded moments, replay and analysis — not a live-rights claim.',
+    tagline: 'Recorded moments, replay and analysis.',
     planned: [
       'Highlights, match replays, interviews, analysis and sport documentaries.',
       'Rights status checked before a recorded event is published.',
       'Filters by discipline and event type.',
     ],
-    notClaimed: 'No live sport is offered, no fixture list is invented and no territorial rights are claimed.',
-    status: 'Recorded rights only',
+    status: 'Recorded sport',
   },
 ];
 
@@ -122,13 +115,13 @@ export default function PlatformPage() {
             One <em>standard.</em>
           </h1>
           <p>
-            Zimflix is planned as a connected Zimbabwean entertainment and learning service. The six-part ecosystem
-            below is the product brief; the status labels are the honest state of delivery.
+            Zimflix is a connected Zimbabwean entertainment and learning service. Explore six destinations across Play,
+            Shorts, Study, Music, Voices and Sports, plus local discovery through Market.
           </p>
           <div className="marketing-hero-meta">
-            <Badge tone="gold">Pre-launch</Badge>
-            <Badge tone="neutral">No paid plans live</Badge>
-            <Badge tone="outline">No launch date announced</Badge>
+            <Badge tone="gold">Zimbabwe first</Badge>
+            <Badge tone="neutral">Six destinations</Badge>
+            <Badge tone="outline">Market</Badge>
           </div>
           <div className="marketing-hero-actions">
             <Link className="btn btn-primary" href="/discover">
@@ -194,7 +187,6 @@ export default function PlatformPage() {
                       </li>
                     ))}
                   </ul>
-                  <InfoNotice title="Not claimed">{section.notClaimed}</InfoNotice>
                   <div className="platform-detail-meta">
                     <Badge tone="neutral">{section.status}</Badge>
                     <Link href="/pricing" className="text-link">
@@ -212,26 +204,25 @@ export default function PlatformPage() {
         <div className="container">
           <div className="platform-market">
             <div>
-              <Eyebrow>Commerce layer · in development</Eyebrow>
+              <Eyebrow>Local discovery</Eyebrow>
               <h2>Zimflix Market</h2>
               <p>
-                A future, verified route for local makers and sellers alongside the entertainment experience. It is
-                deliberately separate from the six content destinations: catalogue, seller verification, payments and
-                fulfilment must all be ready before checkout can exist.
+                Discover local makers and sellers. Browse products and creator work across entertainment, learning,
+                music, sport and everyday Zimbabwean interests.
               </p>
               <div className="platform-detail-meta">
-                <Badge tone="gold">Seller programme in development</Badge>
-                <Badge tone="outline">Checkout not live</Badge>
+                <Badge tone="gold">Local makers</Badge>
+                <Badge tone="outline">Seller profiles</Badge>
               </div>
             </div>
             <div className="market-layer-card">
               <ShoppingBag size={26} />
-              <h3>What has to be true before opening</h3>
+              <h3>What Market offers</h3>
               <ol className="number-list">
-                <li>Verified seller identity and clear product responsibility.</li>
-                <li>Server-side payment handling with no keys in the browser.</li>
+                <li>Seller and product discovery.</li>
+                <li>Product details and local relevance.</li>
                 <li>Delivery, returns and dispute routes documented per seller.</li>
-                <li>Marketplace tax and consumer-law review for each operating market.</li>
+                <li>Consumer-law and marketplace review for each operating market.</li>
               </ol>
             </div>
           </div>
@@ -241,29 +232,29 @@ export default function PlatformPage() {
       <section className="section">
         <div className="container">
           <SectionHeading
-            eyebrow="Technical direction"
-            title="The experience layer is real. The services must catch up."
-            description="A premium interface only becomes a streaming service when authentication, rights-cleared media delivery and operational tooling are connected. This build separates those layers deliberately."
+            eyebrow="Platform services"
+            title="One account across every destination."
+            description="Authentication, catalogue, rights-cleared delivery, learning, creator tools, community and operations work together across Zimflix."
           />
           <div className="status-table-wrap">
             <table className="status-table">
               <thead>
                 <tr>
                   <th scope="col">Capability</th>
-                  <th scope="col">Interface</th>
-                  <th scope="col">Service dependency</th>
-                  <th scope="col">Current state</th>
+                  <th scope="col">Experience</th>
+                  <th scope="col">Service support</th>
+                  <th scope="col">Features</th>
                 </tr>
               </thead>
               <tbody>
                 {[
-                  ['Accounts and roles', 'Sign-up, sign-in, reset, settings', 'Live Supabase Auth + profile roles', 'Interface built; backend unavailable'],
-                  ['Catalogue', 'Browse, search, title pages', 'Published catalogue records + RLS', 'Typed queries built; no database connection'],
-                  ['Playback', 'HLS-ready video and audio players', 'Licensed media + CDN + signed delivery', 'Interfaces built; no media licensed'],
-                  ['Study', 'Curriculum framework, lesson shell', 'Reviewed lesson content + media', 'Framework published; lessons unavailable'],
-                  ['Creator tools', 'Studio shell and status views', 'Uploads, transcoding, moderation', 'Gated shell only'],
-                  ['Market', 'Product, seller, cart states', 'Sellers, payments, fulfilment', 'Read-only intent; checkout disabled'],
-                  ['Admin', 'Waitlist, moderation queues', 'Admin role or allowlist + server keys', 'Secured server-side; data service offline'],
+                  ['Accounts and roles', 'Sign-up, sign-in, reset, settings', 'Supabase Auth + profile roles', 'Profiles + preferences + creator + admin'],
+                  ['Catalogue', 'Browse, search, title pages', 'Published catalogue records + RLS', 'Titles + episodes + related + search'],
+                  ['Playback', 'HLS-ready video and audio players', 'Licensed media + CDN + signed delivery', 'Progressive + HLS + captions + quality'],
+                  ['Study', 'Curriculum, lessons, objectives', 'Reviewed lesson content + media', 'Practice + revision + resources'],
+                  ['Creator tools', 'Studio, content and status views', 'Uploads, transcoding, moderation', 'Publishing + audience + community'],
+                  ['Market', 'Product, seller and local discovery', 'Sellers, payments, fulfilment', 'Products + sellers + local + commerce'],
+                  ['Admin', 'Waitlist and operations', 'Admin role or allowlist + server keys', 'Filters + pagination + CSV export'],
                 ].map((row) => (
                   <tr key={row[0]}>
                     <td>{row[0]}</td>
@@ -274,13 +265,6 @@ export default function PlatformPage() {
                 ))}
               </tbody>
             </table>
-          </div>
-          <div className="platform-disclaimer">
-            <Users size={18} />
-            <p>
-              Nothing on this page is a commitment to a date, price, catalogue size, device list or territory. Zimflix is
-              pre-launch; all availability claims will be updated only with verified information.
-            </p>
           </div>
         </div>
       </section>

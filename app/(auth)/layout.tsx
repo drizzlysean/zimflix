@@ -22,7 +22,7 @@ export default function AuthLayout({ children }: { children: React.ReactNode }) 
           <div className="auth-visual" aria-hidden="true">
             <div className="auth-visual-inner">
               <span className="auth-visual-top">
-                <span className="status-dot status-dot-yellow" /> Pre-launch · Accounts in preparation
+                <span className="status-dot status-dot-lime" /> Secure accounts
               </span>
               <div className="auth-visual-mark">
                 <BrandMark size={118} priority />
@@ -36,18 +36,18 @@ export default function AuthLayout({ children }: { children: React.ReactNode }) 
                 <em>Your next.</em>
               </h2>
               <p>
-                One Zimflix account for watching, study, music, playlists, creator tools and the future market layer —
-                when the services behind them are ready.
+                One Zimflix account for watching, study, music, playlists, creator tools, recorded sport and local
+                discovery.
               </p>
               <div className="auth-visual-points">
                 <span>
                   <ShieldCheck size={14} /> Server-side session checks
                 </span>
                 <span>
-                  <ShieldCheck size={14} /> No invented profile data
+                  <ShieldCheck size={14} /> Your library, saved titles & preferences
                 </span>
                 <span>
-                  <ShieldCheck size={14} /> Honest unavailable states
+                  <ShieldCheck size={14} /> Secure sessions & privacy controls
                 </span>
               </div>
               <FlagStripe />
@@ -57,8 +57,7 @@ export default function AuthLayout({ children }: { children: React.ReactNode }) 
             <div className="auth-card">{children}</div>
             <p className="auth-legal">
               By using this site you accept the <Link href="/terms">terms</Link> and{' '}
-              <Link href="/privacy">privacy notice</Link>. Zimflix is pre-launch; creating an account does not purchase a
-              subscription.
+              <Link href="/privacy">privacy notice</Link>.
             </p>
           </div>
         </div>

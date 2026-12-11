@@ -4,7 +4,6 @@ import { cookies } from 'next/headers';
 import {
   ArrowRight,
   Bookmark,
-  Clapperboard,
   Compass,
   GraduationCap,
   Headphones,
@@ -18,7 +17,7 @@ import {
   Sparkles,
   Trophy,
 } from 'lucide-react';
-import { Badge, Eyebrow, SectionHeading, UnavailableNotice } from '@/components/ui';
+import { Eyebrow, SectionHeading, UnavailableNotice } from '@/components/ui';
 import { PosterCard, Rail } from '@/components/media';
 import { getViewer, viewerLabel } from '@/lib/auth/viewer';
 import { getHomeFeed, getUserLibraryCounts } from '@/lib/data/catalogue';
@@ -81,13 +80,6 @@ export default async function AppHomePage() {
         </div>
       </header>
 
-      {!viewer.configured && (
-        <UnavailableNotice title="Setup preview — accounts and catalogue not connected">
-          The shell is showing real empty states. Sign-in, personal library data and catalogue rows require the Supabase
-          project to be configured and reachable. No demo account or title is injected to make this page look busy.
-        </UnavailableNotice>
-      )}
-
       {viewer.unavailable && (
         <UnavailableNotice title="Authentication service unreachable">
           Your session could not be verified on this request. Protected actions will fail rather than pretend to succeed.
@@ -143,7 +135,7 @@ export default async function AppHomePage() {
           )}
 
           {feed.lessons.length > 0 && (
-            <Rail eyebrow="Study" title="Lesson shells ready to review" href="/study">
+            <Rail eyebrow="Study" title="Lessons" href="/study">
               {feed.lessons.map((lesson) => (
                 <PosterCard
                   key={lesson.id}
@@ -159,7 +151,7 @@ export default async function AppHomePage() {
           )}
 
           {feed.tracks.length > 0 && (
-            <Rail eyebrow="Music" title="Tracks with cleared rights" href="/music">
+            <Rail eyebrow="Music" title="Tracks" href="/music">
               {feed.tracks.map((track) => (
                 <PosterCard
                   key={track.id}
@@ -175,7 +167,7 @@ export default async function AppHomePage() {
           )}
 
           {feed.podcasts.length > 0 && (
-            <Rail eyebrow="Voices" title="Podcasts ready to listen" href="/podcasts">
+            <Rail eyebrow="Voices" title="Podcasts" href="/podcasts">
               {feed.podcasts.map((podcast) => (
                 <PosterCard
                   key={podcast.id}
@@ -190,48 +182,29 @@ export default async function AppHomePage() {
           )}
         </>
       ) : (
-        <section className="app-setup-grid">
-          <div className="app-welcome-card">
-            <BrandWelcome />
-            <div>
-              <Badge tone="gold">Setup preview</Badge>
-              <h2>The room is ready. The shelves are not.</h2>
-              <p>
-                This dashboard is wired to a typed catalogue, library and preference model. When the database and
-                licensed media exist, real records appear here. Until then, every empty state is intentional.
-              </p>
-              <div className="inline-links">
-                <Link className="btn btn-primary btn-sm" href="/browse">
-                  Open catalogue shell <ArrowRight size={14} />
-                </Link>
-                <Link className="btn btn-secondary btn-sm" href="/help">
-                  Read current status
-                </Link>
-              </div>
+        <section className="app-welcome-card app-discover-card">
+          <BrandWelcome />
+          <div>
+            <span className="eyebrow">Discover</span>
+            <h2>Your next story starts here.</h2>
+            <p>
+              Explore film, series, shorts, recorded sport, music, podcasts, lessons and local discovery. What you save
+              and watch will appear here.
+            </p>
+            <div className="inline-links">
+              <Link className="btn btn-primary btn-sm" href="/browse">
+                Browse <ArrowRight size={14} />
+              </Link>
+              <Link className="btn btn-secondary btn-sm" href="/search">
+                Search Zimflix
+              </Link>
+              <Link className="btn btn-ghost btn-sm" href="/study">
+                Explore Study
+              </Link>
             </div>
-          </div>
-          <div className="setup-checklist">
-            <h3>Connection checklist</h3>
-            {[
-              ['Authentication project', viewer.configured ? 'Configured but unreachable' : 'Not configured'],
-              ['Catalogue tables', 'Awaiting platform migration'],
-              ['Licensed media', 'No playable assets'],
-              ['Creator programme', 'Gated / not open'],
-              ['Checkout', 'Not implemented'],
-            ].map(([label, value]) => (
-              <div key={label}>
-                <span>{label}</span>
-                <strong>{value}</strong>
-              </div>
-            ))}
-            <Link className="text-link" href="/platform">
-              Full platform status <ArrowRight size={13} />
-            </Link>
           </div>
         </section>
       )}
-
-      <WhenBackendMoves feedUnavailable={!hasContent} />
 
       {feed.errors.length > 0 && (
         <details className="diagnostic-details">
@@ -257,7 +230,7 @@ export default async function AppHomePage() {
         {[
           { href: '/watchlist', label: 'Watchlist', icon: Bookmark, value: counts?.watchlist, note: 'Saved titles appear here.' },
           { href: '/history', label: 'History', icon: History, value: counts?.history, note: 'Only real playback is recorded.' },
-          { href: '/notifications', label: 'Unread', icon: Sparkles, value: counts?.notifications, note: 'No invented activity.' },
+          { href: '/notifications', label: 'Unread', icon: Sparkles, value: counts?.notifications, note: 'Community + updates.' },
         ].map((item) => {
           const Icon = item.icon;
           return (
@@ -286,34 +259,6 @@ function BrandWelcome() {
       <span className="brand-welcome-word">Z</span>
       <span className="brand-welcome-lines" />
       <span className="brand-welcome-label">ZIMFLIX · WEB</span>
-    </div>
-  );
-}
-
-function WhenBackendMoves({ feedUnavailable }: { feedUnavailable: boolean }) {
-  if (!feedUnavailable) return null;
-  return (
-    <div className="app-info-grid">
-      <article>
-        <Clapperboard size={18} />
-        <h3>Play</h3>
-        <p>Feature films, series and documentaries appear here once the catalogue has published, rights-cleared records.</p>
-      </article>
-      <article>
-        <GraduationCap size={18} />
-        <h3>Study</h3>
-        <p>Lessons are grouped by ZIMSEC or Cambridge pathway, with objectives and reviewed media.</p>
-      </article>
-      <article>
-        <Headphones size={18} />
-        <h3>Music & Voices</h3>
-        <p>Tracks, albums, playlists and podcast episodes require cleared audio and a working delivery pipeline.</p>
-      </article>
-      <article>
-        <ShoppingBag size={18} />
-        <h3>Market</h3>
-        <p>Product and seller states are read-only placeholders. Checkout is not implemented and no order can be placed.</p>
-      </article>
     </div>
   );
 }

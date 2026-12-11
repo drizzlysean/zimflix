@@ -3,7 +3,6 @@ import Link from 'next/link';
 import { ArrowRight, Compass, Filter, Search } from 'lucide-react';
 import { EmptyState, PageHeader, UnavailableNotice } from '@/components/ui';
 import { PosterCard } from '@/components/media';
-import { getViewer } from '@/lib/auth/viewer';
 import { listContent } from '@/lib/data/catalogue';
 import { contentKinds, statusLabels } from '@/lib/site';
 import { cn } from '@/lib/utils';
@@ -18,14 +17,13 @@ export default async function BrowsePage({
   const params = await searchParams;
   const kind = contentKinds.some((item) => item.value === params.kind) ? params.kind : 'all';
   const result = await listContent({ kind, query: params.q?.slice(0, 80) });
-  const viewer = await getViewer();
 
   return (
     <div className="app-page">
       <PageHeader
         eyebrow="Browse"
         title="The catalogue, with its real status attached."
-        description="Every title shown here is a published, rights-cleared catalogue record. When the catalogue service is unavailable, the page says so instead of filling the grid with placeholders."
+        description="Every title shown here is a published, rights-cleared catalogue record. Filter by format or search for a title."
         actions={
           <Link className="btn btn-secondary" href="/search">
             <Search size={15} /> Search catalogue
@@ -55,7 +53,7 @@ export default async function BrowsePage({
       {result.unavailable && (
         <UnavailableNotice title="Catalogue service unavailable">
           {result.error ??
-            'The catalogue database is not connected, so no published records can be read. Nothing has been fabricated for this page.'}
+            'The catalogue database is not connected, so no published records can be read.'}
         </UnavailableNotice>
       )}
 
@@ -108,12 +106,6 @@ export default async function BrowsePage({
         />
       )}
 
-      {!viewer.configured && (
-        <p className="app-footnote">
-          Browse is available as a read-only setup preview. Sign-in and personalised lists require the authentication
-          project to be connected.
-        </p>
-      )}
     </div>
   );
 }

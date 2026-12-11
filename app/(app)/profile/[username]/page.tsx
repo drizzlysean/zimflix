@@ -91,7 +91,7 @@ export default async function ProfilePage({ params }: { params: Promise<{ userna
           <div>
             <span className="eyebrow">Published work</span>
             <h2>Catalogue credits</h2>
-            <p>Only published records linked to this profile are shown. No placeholder title is added.</p>
+            <p>Only published records linked to this profile are shown.</p>
           </div>
           <span className="filter-result">{content.data.length} title{content.data.length === 1 ? '' : 's'}</span>
         </div>
@@ -128,7 +128,7 @@ export default async function ProfilePage({ params }: { params: Promise<{ userna
               icon={<Clapperboard size={28} />}
               eyebrow="No published credits"
               title="No work is published under this profile yet."
-              description="A credit appears only when a published catalogue record is linked to this account. Pre-launch, that list is expected to be empty."
+              description="A credit appears when a published catalogue record is linked to this account."
               action={
                 <Link className="btn btn-secondary" href="/browse">
                   Browse catalogue

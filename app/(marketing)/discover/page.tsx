@@ -1,56 +1,30 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
-import {
-  ArrowRight,
-  BookOpen,
-  Compass,
-  Heart,
-  Languages,
-  ListFilter,
-  Search,
-  Sparkles,
-  UserRound,
-} from 'lucide-react';
-import { Badge, Eyebrow, InfoNotice, SectionHeading } from '@/components/ui';
+import { ArrowRight, BookOpen, Compass, Heart, Languages, ListFilter, Search, Sparkles, UserRound } from 'lucide-react';
+import { Badge, Eyebrow, SectionHeading } from '@/components/ui';
 import { FlagStripe } from '@/components/brand';
 
 export const metadata: Metadata = {
   title: 'Discover',
-  description:
-    'How discovery will work on Zimflix: editorial curation, language-aware search and shelves built around Zimbabwean culture.',
+  description: 'Discover Zimflix film, series, shorts, Study, Music, Voices, Sports, creators and local culture.',
 };
 
 const discoveryPillars = [
-  {
-    icon: Compass,
-    title: 'Curated before it is crowded',
-    body: 'A smaller, intentional catalogue with clear collections — not an infinite wall of algorithm filler. Editors and creators will give context to why a title belongs.',
-  },
-  {
-    icon: Search,
-    title: 'Search that understands the way we speak',
-    body: 'Title, creator, subject and format search with language-aware matching. Shona and isiNdebele interface support begins with contextual greetings while full translation awaits native-speaker validation.',
-  },
-  {
-    icon: ListFilter,
-    title: 'Filters for real intents',
-    body: 'Find a ZIMSEC lesson by subject, a short by mood, a track by genre or a replay by discipline. The catalogue structure exists in the proposed schema; records are not yet available.',
-  },
-  {
-    icon: Heart,
-    title: 'Your taste stays yours',
-    body: 'Watchlist, history and continue-watching are tied to a real account with row-level security. No device is silently turned into a profile and no viewing history is fabricated.',
-  },
-  {
-    icon: UserRound,
-    title: 'Creators are first-class results',
-    body: 'Creator profiles, follow relationships and published work are part of the search model — not an afterthought bolted onto title cards.',
-  },
-  {
-    icon: Sparkles,
-    title: 'Editorial, not invented',
-    body: 'No fake ratings, review counts, viewer numbers, “trending” labels or testimonials are generated to make the catalogue look fuller than it is.',
-  },
+  { icon: Compass, title: 'Curated collections', body: 'Editorial shelves and creator-led collections with context, credit and a clear reason for inclusion.' },
+  { icon: Search, title: 'Search every format', body: 'Find titles, creators, subjects, genres, disciplines, artists, podcasts, lessons, events and local makers.' },
+  { icon: ListFilter, title: 'Filters for real intents', body: 'Filter by format, creator, language, region, subject, qualification, mood, genre, discipline and event.' },
+  { icon: Heart, title: 'Your taste stays yours', body: 'Watchlist, history, saved playlists, followed creators and preferences are tied to your account.' },
+  { icon: UserRound, title: 'Creators are first-class results', body: 'Creator profiles, artist pages, educator content, seller pages and published work are discoverable.' },
+  { icon: Sparkles, title: 'Editorial + community', body: 'Fresh recommendations, creator updates, recorded events, local picks and community favourites.' },
+];
+
+const shelves = [
+  { eyebrow: 'Film & series', title: 'Stories with place', note: 'Film, series, documentary, comedy and shorts from Zimbabwean voices at home and in the diaspora.' },
+  { eyebrow: 'Music', title: 'Sound with rights', note: 'Artists, tracks, albums, playlists and music videos.' },
+  { eyebrow: 'Voices', title: 'Conversations that last', note: 'Podcasts, interviews, documentary, faith, culture, business and society.' },
+  { eyebrow: 'Sports', title: 'Recorded moments', note: 'Highlights, replays, interviews, analysis and documentary.' },
+  { eyebrow: 'Study', title: 'Study by exam', note: 'Lessons grouped by curriculum, qualification, subject and objective.' },
+  { eyebrow: 'Market', title: 'Makers, not middlemen', note: 'Local products, creator work, seller profiles and community.' },
 ];
 
 export default function DiscoverPage() {
@@ -59,56 +33,32 @@ export default function DiscoverPage() {
       <section className="marketing-hero">
         <div className="container">
           <Eyebrow>Discover</Eyebrow>
-          <h1>
-            Discovery should feel like
-            <br />
-            <em>being understood.</em>
-          </h1>
+          <h1>Discover Zimflix.<br /><em>Stories, sound, learning.</em></h1>
           <p>
-            The Zimflix catalogue is being designed around context: where a story comes from, who made it, what language
-            it speaks and what you came to do. This page explains the discovery model before the shelves are stocked.
+            Explore film, series, shorts, recorded sport, Music, Voices, Study, local makers and creator work across
+            Zimbabwe and the diaspora.
           </p>
           <div className="marketing-hero-meta">
-            <Badge tone="gold">Catalogue in preparation</Badge>
-            <Badge tone="neutral">No viewer counts shown</Badge>
-            <Badge tone="outline">No fake titles</Badge>
+            <Badge tone="gold">Catalogue</Badge>
+            <Badge tone="neutral">Creators</Badge>
+            <Badge tone="outline">Local + global</Badge>
           </div>
           <div className="marketing-hero-actions">
-            <Link className="btn btn-primary" href="/browse">
-              Preview the browse shell <ArrowRight size={15} />
-            </Link>
-            <Link className="btn btn-secondary" href="/register">
-              Create an account
-            </Link>
+            <Link className="btn btn-primary" href="/browse">Browse <ArrowRight size={15} /></Link>
+            <Link className="btn btn-secondary" href="/search">Search Zimflix</Link>
           </div>
-        </div>
-      </section>
-
-      <section className="section-tight">
-        <div className="container">
-          <InfoNotice title="What you will see today">
-            The browse, search, watch and library interfaces are built and connected to typed catalogue queries. The
-            Supabase catalogue service is not currently reachable, so those pages show an honest unavailable state
-            instead of mock films. When records are published, the same interfaces render them.
-          </InfoNotice>
         </div>
       </section>
 
       <section className="section">
         <div className="container">
-          <SectionHeading
-            eyebrow="The discovery model"
-            title="Six rules for a useful catalogue."
-            description="These are product decisions, not slogans. They constrain what the interface is allowed to show."
-          />
+          <SectionHeading eyebrow="The discovery model" title="Find what you’re looking for." description="Search, filter, follow, save and return." />
           <div className="discovery-grid">
             {discoveryPillars.map((pillar) => {
               const Icon = pillar.icon;
               return (
                 <article className="discovery-card" key={pillar.title}>
-                  <span className="discovery-icon">
-                    <Icon size={19} />
-                  </span>
+                  <span className="discovery-icon"><Icon size={19} /></span>
                   <h3>{pillar.title}</h3>
                   <p>{pillar.body}</p>
                 </article>
@@ -123,44 +73,21 @@ export default function DiscoverPage() {
           <div className="split-section">
             <div>
               <Eyebrow>Language and identity</Eyebrow>
-              <h2>English is the default. Zimbabwean languages are not decoration.</h2>
-              <p>
-                The interface uses English by default, with contextual Shona and isiNdebele greetings as a first step.
-                Full localisation requires careful translation and native-speaker validation; machine output will not be
-                presented as a finished Zimbabwean language experience.
-              </p>
+              <h2>English, Shona, isiNdebele and more.</h2>
+              <p>Choose your interface language. Content, captions, subtitles and audio tracks appear in additional languages when supplied.</p>
               <div className="language-cards">
-                <div>
-                  <Languages size={17} />
-                  <b>English</b>
-                  <span>Default interface</span>
-                </div>
-                <div>
-                  <Languages size={17} />
-                  <b>chiShona</b>
-                  <span>Contextual expressions</span>
-                </div>
-                <div>
-                  <Languages size={17} />
-                  <b>isiNdebele</b>
-                  <span>Contextual expressions</span>
-                </div>
+                <div><Languages size={17} /><b>English</b><span>Default interface</span></div>
+                <div><Languages size={17} /><b>chiShona</b><span>Contextual expressions</span></div>
+                <div><Languages size={17} /><b>isiNdebele</b><span>Contextual expressions</span></div>
               </div>
               <FlagStripe />
             </div>
             <div className="shelf-concepts">
-              {[
-                { eyebrow: 'Shelf concept', title: 'Made at home', note: 'Work produced in Zimbabwe, by Zimbabwean creators.' },
-                { eyebrow: 'Shelf concept', title: 'Diaspora conversations', note: 'Voices and stories from Zimbabweans abroad.' },
-                { eyebrow: 'Shelf concept', title: 'Study by exam', note: 'Lessons grouped by the qualification being prepared for.' },
-              ].map((shelf) => (
+              {shelves.slice(0, 3).map((shelf) => (
                 <div className="shelf-concept" key={shelf.title}>
                   <span>{shelf.eyebrow}</span>
                   <h3>{shelf.title}</h3>
                   <p>{shelf.note}</p>
-                  <span className="shelf-status">
-                    <span className="status-dot status-dot-yellow" /> Awaiting catalogue
-                  </span>
                 </div>
               ))}
             </div>
@@ -170,23 +97,20 @@ export default function DiscoverPage() {
 
       <section className="section">
         <div className="container">
-          <SectionHeading
-            eyebrow="What comes next"
-            title="The shelves open only when the records are real."
-            description="Discovery depends on a functioning catalogue, rights-cleared media and real creator records. Those are the current blockers — not interface design."
-          />
-          <div className="cta-band">
-            <div>
-              <h2>Want to be told when the catalogue opens?</h2>
-              <p>Join the launch list. No account or payment is created on this site today.</p>
-            </div>
+          <SectionHeading eyebrow="Shelves" title="Something for every moment." />
+          <div className="feature-grid">
+            {shelves.map((shelf) => (
+              <article className="feature-card" key={shelf.title}>
+                <h3>{shelf.title}</h3>
+                <p>{shelf.note}</p>
+              </article>
+            ))}
+          </div>
+          <div className="cta-band" style={{ marginTop: 24 }}>
+            <div><h2>Get launch updates.</h2><p>Film, series, Study, Music, Voices, Sports and local discovery.</p></div>
             <div className="cta-band-actions">
-              <Link className="btn btn-primary" href="/#waitlist">
-                Join the waitlist <ArrowRight size={15} />
-              </Link>
-              <Link className="btn btn-secondary" href="/help">
-                <BookOpen size={15} /> Read the status
-              </Link>
+              <Link className="btn btn-primary" href="/#waitlist">Join waitlist</Link>
+              <Link className="btn btn-secondary" href="/help"><BookOpen size={15} /> Help</Link>
             </div>
           </div>
         </div>

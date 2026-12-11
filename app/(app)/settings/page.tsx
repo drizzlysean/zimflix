@@ -40,7 +40,7 @@ export default async function SettingsPage() {
         eyebrow="Your space"
         title="Settings"
         description="Control how Zimflix looks and behaves on this device, and what is stored on your account when an account service is connected."
-        actions={<Badge tone={viewer.configured ? 'green' : 'gold'}>{viewer.configured ? 'Account service configured' : 'Setup preview'}</Badge>}
+        actions={<Badge tone={viewer.configured ? 'green' : 'gold'}>{viewer.configured ? 'Account service configured' : 'Account'}</Badge>}
       />
 
       <SettingsNav />

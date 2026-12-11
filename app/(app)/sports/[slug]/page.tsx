@@ -74,8 +74,8 @@ export default async function SportsEventPage({ params }: { params: Promise<{ sl
           <ShieldCheck size={17} />
           <h2>Recorded rights</h2>
           <p>
-            This is a recorded event with a cleared rights status. It is not a live stream, and availability can still
-            depend on territory and delivery configuration.
+            This is a recorded event with a cleared rights status. Availability can still depend on territory and
+            delivery configuration.
           </p>
           <Link className="text-link" href="/copyright">
             Report a rights issue

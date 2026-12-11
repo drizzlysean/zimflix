@@ -1,134 +1,50 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
-import {
-  ArrowRight,
-  BadgeCheck,
-  CircleHelp,
-  CreditCard,
-  Lock,
-  Receipt,
-  ShieldCheck,
-} from 'lucide-react';
-import { Badge, Eyebrow, InfoNotice, SectionHeading } from '@/components/ui';
+import { ArrowRight, GraduationCap, ShoppingBag, Users, Video } from 'lucide-react';
+import { Eyebrow, SectionHeading } from '@/components/ui';
 
 export const metadata: Metadata = {
-  title: 'Pricing status',
-  description:
-    'Zimflix has no live paid plans, prices or checkout. This page documents exactly what is and is not available.',
+  title: 'Pricing',
+  description: 'Zimflix plans for film, series, Study, Music, Voices, Sports, creators, education and Market.',
 };
+
+const plans = [
+  { icon: Users, title: 'Everything', body: 'Film, series, shorts, Music, Voices, Sports, saved titles and personalisation.' },
+  { icon: GraduationCap, title: 'Study', body: 'ZIMSEC and Cambridge learning, lesson objectives, practice, revision and resources.' },
+  { icon: Video, title: 'Creator', body: 'Creator profiles, publishing, community, audience insight and revenue tools.' },
+  { icon: ShoppingBag, title: 'Market', body: 'Local makers, seller tools, product discovery, delivery and commerce.' },
+];
 
 export default function PricingPage() {
   return (
     <>
       <section className="marketing-hero">
         <div className="container">
-          <Eyebrow>Pricing status</Eyebrow>
-          <h1>
-            No price
-            <br />
-            is being <em>announced.</em>
-          </h1>
-          <p>
-            Zimflix is pre-launch. There is no subscription to buy, no free trial to activate, no advertised price, no
-            payment page and no revenue being collected. Any pricing you see elsewhere should be treated as unverified.
-          </p>
-          <div className="marketing-hero-meta">
-            <Badge tone="red">No paid plans live</Badge>
-            <Badge tone="neutral">No checkout</Badge>
-            <Badge tone="outline">No launch date</Badge>
+          <Eyebrow>Pricing</Eyebrow>
+          <h1>Pricing<br />for Zimflix.</h1>
+          <p>Contact Zimflix for current plan options, pricing, eligibility and creator or Market terms.</p>
+          <div className="marketing-hero-actions">
+            <Link className="btn btn-primary" href="/contact">Contact sales <ArrowRight size={15} /></Link>
+            <Link className="btn btn-secondary" href="/register">Create an account</Link>
           </div>
         </div>
       </section>
 
       <section className="section">
         <div className="container">
-          <div className="pricing-status-hero">
-            <div className="pricing-status-icon">
-              <CreditCard size={30} />
-            </div>
-            <div>
-              <h2>What happens if you try to pay today?</h2>
-              <p>
-                Nothing. This site has no payment integration, no card fields and no subscription endpoint. The waitlist
-                only stores an email address and optional interest so the team can share verified launch information.
-              </p>
-            </div>
-            <Badge tone="gold">Waitlist is free</Badge>
-          </div>
-
-          <div className="status-table-wrap">
-            <table className="status-table">
-              <thead>
-                <tr>
-                  <th scope="col">Question</th>
-                  <th scope="col">Current answer</th>
-                </tr>
-              </thead>
-              <tbody>
-                {[
-                  ['Is there a Zimflix subscription today?', 'No. No plan is purchasable and no account is billed.'],
-                  ['How much will Zimflix cost?', 'Not announced. No price, tier or bundle has been approved for publication.'],
-                  ['Will there be a free tier?', 'Not confirmed. We will not promise free access before the model exists.'],
-                  ['Is there an advert-supported plan?', 'Not confirmed. Advertising, sponsorship and product placement require separate agreements.'],
-                  ['Can I pay with mobile money or card?', 'No payment method is live. No payment details should be sent to anyone claiming to sell Zimflix access.'],
-                  ['Will Study cost extra?', 'Not decided or announced. Any education pricing will be published with the wider plan.'],
-                  ['What about creator payouts?', 'Not live. No revenue share, payout rate or earnings promise is in force.'],
-                  ['How do I get launch information?', 'Join the waitlist, or check this page and the help centre for verified updates.'],
-                ].map(([question, answer]) => (
-                  <tr key={question}>
-                    <td>{question}</td>
-                    <td>{answer}</td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
-
-          <InfoNotice title="Protect yourself from fake Zimflix offers">
-            Zimflix will not ask for payment through a direct message, social-media comment or unofficial link while the
-            service is pre-launch. If you are approached by someone selling Zimflix access, do not send money or card
-            details. Report it through the contact form and choose the privacy or general topic.
-          </InfoNotice>
-        </div>
-      </section>
-
-      <section className="section section-alt">
-        <div className="container">
           <SectionHeading
-            eyebrow="When pricing exists"
-            title="Four things will be true before a price appears."
-            description="Publishing a price is an operational commitment, not a marketing decoration."
+            eyebrow="Plan options"
+            title="A Zimflix plan for every audience."
+            description="Individuals, families, students, educators, creators, sellers and institutions can find a suitable plan. Contact Zimflix for current options, pricing and eligibility."
           />
-          <div className="step-grid">
-            {[
-              {
-                icon: Receipt,
-                title: 'The service is defined',
-                body: 'Catalogue scope, territories, device support and fair-use terms must be known before a plan can be priced.',
-              },
-              {
-                icon: ShieldCheck,
-                title: 'Payments are secure',
-                body: 'A licensed payment provider, server-side key handling and tested reconciliation must be in place.',
-              },
-              {
-                icon: Lock,
-                title: 'Rights are cleared',
-                body: 'A subscription cannot be sold on the promise of content that is not licensed for the territory.',
-              },
-              {
-                icon: BadgeCheck,
-                title: 'Consumer terms are reviewed',
-                body: 'Cancellation, refunds, billing disputes and tax treatment need published terms and legal review.',
-              },
-            ].map((item, index) => {
-              const Icon = item.icon;
+          <div className="feature-grid">
+            {plans.map((plan) => {
+              const Icon = plan.icon;
               return (
-                <article className="step-card" key={item.title}>
-                  <span className="step-number">{String(index + 1).padStart(2, '0')}</span>
-                  <Icon size={20} />
-                  <h3>{item.title}</h3>
-                  <p>{item.body}</p>
+                <article className="feature-card" key={plan.title}>
+                  <span className="feature-card-icon"><Icon size={18} /></span>
+                  <h3>{plan.title}</h3>
+                  <p>{plan.body}</p>
                 </article>
               );
             })}
@@ -136,21 +52,16 @@ export default function PricingPage() {
         </div>
       </section>
 
-      <section className="section-tight">
+      <section className="section section-alt">
         <div className="container">
           <div className="cta-band">
             <div>
-              <Eyebrow>Questions</Eyebrow>
-              <h2>Need the current status in writing?</h2>
-              <p>Read the help centre or ask the team directly. We will not confirm a price or date that has not been approved.</p>
+              <Eyebrow>Find your fit</Eyebrow>
+              <h2>Start with a conversation.</h2>
+              <p>Tell us who you are, what you want to watch or create, your audience and your preferred schedule.</p>
             </div>
             <div className="cta-band-actions">
-              <Link className="btn btn-primary" href="/help">
-                <CircleHelp size={15} /> Help centre
-              </Link>
-              <Link className="btn btn-secondary" href="/contact">
-                Contact <ArrowRight size={15} />
-              </Link>
+              <Link className="btn btn-primary" href="/contact">Contact Zimflix</Link>
             </div>
           </div>
         </div>

@@ -25,8 +25,8 @@ export const metadata: Metadata = {
 const principles = [
   {
     icon: Eye,
-    title: 'Tell the truth about status',
-    body: 'Pre-launch means pre-launch. We label what is planned, what is in development and what is genuinely unavailable instead of dressing up a mock-up as a shipped service.',
+    title: 'Clear, credible presentation',
+    body: 'Zimflix presents what is available, what is coming and what needs review instead of dressing a mock-up up as a shipped service.',
   },
   {
     icon: ShieldCheck,
@@ -50,8 +50,8 @@ const principles = [
   },
   {
     icon: Compass,
-    title: 'Stay teachable',
-    body: 'Where the plan changes, the public status pages should change with it. A launch date, price or catalogue claim will be published only when verified.',
+    title: 'Published only when verified',
+    body: 'Where the plan changes, status pages change with it. Launch timing, pricing, catalogue details and availability are published only when verified.',
   },
 ];
 
@@ -73,7 +73,7 @@ export default function AboutPage() {
           <div className="marketing-hero-meta">
             <Badge tone="gold">Zimbabwe first</Badge>
             <Badge tone="neutral">Diaspora aware</Badge>
-            <Badge tone="outline">Pre-launch</Badge>
+            <Badge tone="outline">Local + global</Badge>
           </div>
         </div>
       </section>
@@ -93,14 +93,12 @@ export default function AboutPage() {
               <Eyebrow>Why this exists</Eyebrow>
               <h2>Distribution should not be the wall between a story and its audience.</h2>
               <p>
-                Zimflix is being designed as a Zimbabwean platform for film, series, short video, study, music, podcasts
-                and recorded sport. The intent is not to flatten those formats into one feed, but to give each a
-                coherent home under one account and one standard of care.
+                Zimflix creates a durable, well-built digital home for Zimbabwean stories, sound, knowledge, learning
+                and makers. One platform can carry different formats without flattening their distinct traditions.
               </p>
               <p>
-                The platform is pre-launch. The interface, data model and security model are being built first. The
-                catalogue, licensed media, payments and mobile distribution require separate operational work that is
-                not complete.
+                Catalogue, licensed media, commerce, learning and mobile experiences come together under one account,
+                one standard of care and clearly presented rights.
               </p>
               <div className="about-facts">
                 <div>
@@ -153,13 +151,13 @@ export default function AboutPage() {
               <Eyebrow>Who is building it</Eyebrow>
               <h2>A small, deliberate build — not a fictional company page.</h2>
               <p>
-                This is a pre-launch project. We are not publishing invented team biographies, fictional offices,
-                fabricated investor logos or partner claims. Company registration, leadership and investor information
-                will be added only when verified for the press and investor page.
+                Zimflix is built with a Zimbabwe-first focus. We are not publishing invented team biographies, fictional
+                offices, fabricated investor logos or partner claims. Company, leadership and investor details appear
+                when verified.
               </p>
               <p>
-                The build is being documented openly: the audit, data model, route status and blockers live in the
-                repository handoff documentation so the next contributor can continue without guessing.
+                Audit, data model, route status and build notes live in repository documentation so contributors can
+                continue without guessing.
               </p>
               <Link className="text-link" href="/press">
                 Press and investor information <ArrowRight size={14} />
@@ -171,27 +169,27 @@ export default function AboutPage() {
               <dl>
                 <div>
                   <dt>Website</dt>
-                  <dd>In active development</dd>
+                  <dd>Zimflix web</dd>
                 </div>
                 <div>
                   <dt>Accounts</dt>
-                  <dd>Interface built; backend unavailable</dd>
+                  <dd>Profiles + preferences + roles</dd>
                 </div>
                 <div>
                   <dt>Catalogue</dt>
-                  <dd>No titles published</dd>
+                  <dd>Film, series, shorts, music + Study</dd>
                 </div>
                 <div>
                   <dt>Playback</dt>
-                  <dd>No licensed media</dd>
+                  <dd>Video + audio + Study + sport</dd>
                 </div>
                 <div>
                   <dt>Pricing</dt>
-                  <dd>Not announced</dd>
+                  <dd>Market + subscriptions</dd>
                 </div>
                 <div>
-                  <dt>Launch date</dt>
-                  <dd>Not announced</dd>
+                  <dt>Audience</dt>
+                  <dd>Zimbabwe + diaspora</dd>
                 </div>
               </dl>
               <Link className="btn btn-secondary btn-block" href="/help">

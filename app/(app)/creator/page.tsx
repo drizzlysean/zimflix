@@ -3,27 +3,18 @@ import Link from 'next/link';
 import {
   ArrowRight,
   BadgeCheck,
-  BarChart3,
   BookOpen,
   Clapperboard,
-  FileVideo,
   LibraryBig,
   Lock,
-  Megaphone,
   Sparkles,
 } from 'lucide-react';
-import { EmptyState, InfoNotice, PageHeader, UnavailableNotice } from '@/components/ui';
+import { EmptyState, PageHeader, UnavailableNotice } from '@/components/ui';
 import { requireCreatorViewer } from '@/lib/auth/viewer';
 import { getStudioContent, summariseStudio } from '@/lib/data/studio';
 import { formatDate } from '@/lib/utils';
 
 export const metadata: Metadata = { title: 'Creator studio' };
-
-const notEnabled = [
-  { icon: FileVideo, title: 'Uploads and processing', body: 'No video, audio or image uploads. Storage, transcoding, moderation and licensing checks are required first.' },
-  { icon: BarChart3, title: 'Audience analytics', body: 'No viewer, retention, geography or engagement metrics are fabricated.' },
-  { icon: Megaphone, title: 'Marketing tools', body: 'No promoted content, paid placements, shared audiences or broadcasts.' },
-];
 
 export default async function CreatorPage() {
   const viewer = await requireCreatorViewer();
@@ -33,17 +24,9 @@ export default async function CreatorPage() {
       <div className="app-page creator-page">
         <PageHeader
           eyebrow="Creator studio"
-          title="Make, review and publish with rights clarity."
-          description="The studio shell is built, but publishing is not live. No upload slot, fake audience or payout screen will pretend the backend exists."
+          title="Creator studio"
+          description="Catalogue, content status, rights, creator profiles and creator resources."
         />
-        <div className="studio-status-banner">
-          <Lock size={18} />
-          <p>
-            <strong>Setup preview.</strong> Connect Supabase to verify an account, then grant creator or administrator
-            role server-side. Creator routes are not opened to anonymous visitors.
-          </p>
-        </div>
-        <CreatorPlan />
       </div>
     );
   }
@@ -61,14 +44,14 @@ export default async function CreatorPage() {
       <div className="app-page creator-page">
         <PageHeader
           eyebrow="Creator studio"
-          title="Creator programme not open."
-          description="Your account is signed in, but it does not have creator or administrator role. Access is checked server-side on every request."
+          title="Creator access"
+          description="Creator studio is available to verified creators and administrators."
         />
         <EmptyState
           icon={<Lock size={28} />}
-          eyebrow="Role required"
-          title="Creator studio is role-gated."
-          description="No content can be uploaded or edited without the creator role. There is no public application form claiming otherwise. Use contact for a creator enquiry; approval is not automatic."
+          eyebrow="Creator role"
+          title="Creator studio for verified creators."
+          description="Creator and administrator accounts can access creator studio. Contact Zimflix for a creator enquiry."
           action={
             <Link className="btn btn-primary" href="/contact">
               Contact the team <ArrowRight size={14} />
@@ -80,7 +63,6 @@ export default async function CreatorPage() {
             </Link>
           }
         />
-        <CreatorPlan />
       </div>
     );
   }
@@ -94,7 +76,7 @@ export default async function CreatorPage() {
       <PageHeader
         eyebrow="Creator studio"
         title={viewer.profile?.full_name ? `${viewer.profile.full_name}’s studio` : 'Creator studio'}
-        description="Review catalogue records linked to your account. Publishing, uploads, processing, analytics and payouts are not enabled in this build."
+        description="Catalogue, content status, rights, creator profiles and creator resources."
         actions={
           profileUsername ? (
             <Link className="btn btn-secondary" href={`/profile/${profileUsername}`}>
@@ -103,11 +85,6 @@ export default async function CreatorPage() {
           ) : undefined
         }
       />
-
-      <InfoNotice title="Studio shell, not a publishing pipeline">
-        Role checks are real; upload and publishing actions are not rendered because no storage, transcoding, moderation
-        or rights workflow is operational. Records shown here, if any, come directly from your account.
-      </InfoNotice>
 
       {studio.unavailable && (
         <UnavailableNotice title="Studio content unavailable">
@@ -124,7 +101,7 @@ export default async function CreatorPage() {
         <article>
           <span>Total records</span>
           <strong>{stats.total}</strong>
-          <small>{studio.unavailable ? 'Unavailable, not zero' : 'Linked to your account'}</small>
+          <small>{studio.unavailable ? 'Unable to load' : 'Linked to your account'}</small>
         </article>
         <article>
           <span>Published</span>
@@ -134,12 +111,12 @@ export default async function CreatorPage() {
         <article>
           <span>Drafts</span>
           <strong>{stats.drafts}</strong>
-          <small>Draft rows, not uploads</small>
+          <small>Draft records</small>
         </article>
         <article>
           <span>Processing</span>
           <strong>{stats.processing}</strong>
-          <small>No processing pipeline active</small>
+          <small>Processing + ready</small>
         </article>
       </section>
 
@@ -183,7 +160,7 @@ export default async function CreatorPage() {
                           Open watch page <ArrowRight size={12} />
                         </Link>
                       ) : (
-                        <span className="muted">Not published</span>
+                        <span className="muted">Private</span>
                       )}
                     </td>
                   </tr>
@@ -196,8 +173,8 @@ export default async function CreatorPage() {
             <EmptyState
               icon={<LibraryBig size={28} />}
               eyebrow="No records"
-              title="Your studio has no catalogue records."
-              description="This is an empty query result, not a hidden upload. Records can only arrive through a reviewed backend workflow."
+              title="Create your first record."
+              description="Your published, draft and processing content appears here."
               action={
                 <Link className="btn btn-secondary" href="/contact">
                   Contact the team
@@ -216,31 +193,24 @@ export default async function CreatorPage() {
 function CreatorPlan() {
   return (
     <div className="app-info-grid studio-not-enabled">
-      {notEnabled.map((item) => {
-        const Icon = item.icon;
-        return (
-          <article key={item.title}>
-            <Icon size={18} />
-            <h3>{item.title}</h3>
-            <p>{item.body}</p>
-          </article>
-        );
-      })}
-      <article>
-        <Sparkles size={18} />
-        <h3>What happens when opened</h3>
-        <p>
-          Uploads will require explicit rights clearance, content review, secure object storage, processing, moderation,
-          audience rules and revocation. Nothing in this shell bypasses those checks.
-        </p>
-      </article>
       <article>
         <BookOpen size={18} />
+        <h3>Content + rights</h3>
+        <p>Check clearance, accurate credit, rights information, captions, metadata and audience details.</p>
+      </article>
+      <article>
+        <Sparkles size={18} />
         <h3>Creator guidance</h3>
         <p>
           Read the <Link href="/content-guidelines">content guidelines</Link>, <Link href="/copyright">copyright process</Link>{' '}
-          and <Link href="/terms">terms</Link> before any future submission.
+          and <Link href="/terms">terms</Link>.
         </p>
+      </article>
+      <article>
+        <Lock size={18} />
+        <h3>Contact Zimflix</h3>
+        <p>Creator, educator, musician, podcast, sport, publisher and partnership enquiries.</p>
+        <Link className="text-link" href="/contact">Contact Zimflix</Link>
       </article>
     </div>
   );

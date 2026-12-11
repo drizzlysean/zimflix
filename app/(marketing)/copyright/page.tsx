@@ -17,12 +17,8 @@ export default function CopyrightPage() {
     >
       <div className="notice notice-info">
         <div>
-          <strong>Current state</strong>
-          <p>
-            Zimflix does not currently host a public catalogue or accept creator uploads. This process is published in
-            advance so that a clear route exists as soon as content is published. Reports about the website content
-            itself can be sent now.
-          </p>
+          <h2>Report infringing material</h2>
+          <p>Send a takedown notice with enough detail to identify your work and the infringing Zimflix content.</p>
         </div>
       </div>
 
@@ -51,9 +47,8 @@ export default function CopyrightPage() {
 
       <h2>3. How to submit</h2>
       <p>
-        Use the <Link href="/contact">contact form</Link>, select the rights/licensing topic and begin the subject line
-        with “TAKEDOWN”. The form stores the message only if the contact service is configured; if delivery fails, the
-        interface will say so. No dedicated rights email address is published yet.
+        Use the <Link href="/contact">contact form</Link>, select the rights/licensing topic and begin your message
+        with “TAKEDOWN”. If delivery fails, the interface will say so.
       </p>
 
       <h2>4. What happens next</h2>
@@ -65,9 +60,8 @@ export default function CopyrightPage() {
         <li>We record the outcome and notify the reporter where a contact route exists.</li>
       </ol>
       <p>
-        Timelines depend on the completeness of the notice and the availability of the parties. No response-time
-        guarantee is made during pre-launch. Nothing here replaces any statutory process that applies in your
-        jurisdiction.
+        Timelines depend on the completeness of the notice and the availability of the parties. Nothing here replaces
+        any statutory process that applies in your jurisdiction.
       </p>
 
       <h2>5. Counter-notices and disputes</h2>
@@ -92,9 +86,9 @@ export default function CopyrightPage() {
 
       <h2>8. Governing framework</h2>
       <p>
-        This draft process is intended to operate alongside the copyright and related-rights framework of Zimbabwe and
-        any mandatory notice-and-takedown rules that apply in a user&apos;s jurisdiction. It requires legal review before
-        launch. Where a statutory procedure applies, follow that procedure and tell us so we can respond correctly.
+        This process operates alongside the copyright and related-rights framework of Zimbabwe and
+        any mandatory notice-and-takedown rules that apply in a user&apos;s jurisdiction. Where a statutory procedure
+        applies, follow that procedure and tell us so we can respond correctly.
       </p>
     </LegalDoc>
   );
