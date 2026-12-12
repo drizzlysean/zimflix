@@ -6,76 +6,85 @@
 
 **Remote:** `fork` (`drizzlysean/zimflix`); original `origin` (`kayslameck5/zimflix`) was not changed
 
-**Application commit verified:** `bfb6c188758816f7e70d5ca5d8945da11111b9ab` (`bfb6c18`)
-
-**Vercel project:** existing `zimflix` in scope `zimflix`; no project created
+**Vercel project:** existing `zimflix` in scope `zimflix`; no project created or replaced
 
 **Deployment type:** preview only; production was not deployed
-**No secrets, production migration, Supabase policy, or content changes were made.**
 
-## Deployment
+**No secrets, production migration, Supabase policy, or licensed content changes were made.**
+
+## Result
+
+The preview is **active and rendering**: all nine required pages return HTTP 200 with Zimflix output and no `MIDDLEWARE_INVOCATION_FAILED`, `Internal Server Error`, or ES-module errors.
 
 | Field | Verified value |
 |---|---|
-| Deployment ID | `dpl_4bZN4CofQCQMYVGwnPeer9eHTBC6` |
-| Preview URL | https://zimflix-h82b3hx1i-zimflix.vercel.app |
-| Inspector URL | https://vercel.com/zimflix/zimflix/4bZN4CofQCQMYVGwnPeer9eHTBC6 |
+| Application commit | `97bcc81` (see the final documentation commit for the current HEAD) |
+| Deployment ID | `dpl_EEK9R2FADwUNYVCmqqARv53NtUwg` |
+| Preview URL | https://zimflix-ixtfnm4h9-zimflix.vercel.app |
+| Inspector URL | https://vercel.com/zimflix/zimflix/EEK9R2FADwUNYVCmqqARv53NtUwg |
 | Target | `preview` (not production) |
-| Source commit | `bfb6c188758816f7e70d5ca5d8945da11111b9ab` |
 | Build status | `READY` |
-| Framework version | Next.js `15.5.29` |
+| Framework | Next.js `15.5.29` |
 
-`vercel inspect https://zimflix-h82b3hx1i-zimflix.vercel.app --scope zimflix` reported **Ready** for `dpl_4bZN4CofQCQMYVGwnPeer9eHTBC6`. Vercel Deployment Protection was not changed; checks used the project's existing automation protection bypass. No production promotion was attempted.
+`vercel inspect` reported Ready for `dpl_EEK9R2FADwUNYVCmqqARv53NtUwg`. Deployment Protection was not changed; checks used the project's existing automation protection bypass, read in memory and never printed.
+
+## Root cause
+
+The Vercel project `zimflix` had **no framework configured** (`framework: null`). With the generic preset, the deployment served only public static assets and did not route the Next.js app output correctly. That produced the confusing combination of:
+
+- `/brand/brand-tokens.json` served successfully;
+- every app page and API path returning a platform `NOT_FOUND` when middleware did not match;
+- middleware packaging/runtime failures (`MIDDLEWARE_INVOCATION_FAILED`) when middleware did match.
+
+The project framework was set to **Next.js** (`nextjs`) through the Vercel API. After the next deployment, Vercel ran the real Next.js pipeline (“Traced Next.js server files”, “Created all serverless functions”, “Collected static files”) and the pages rendered.
+
+## Middleware
+
+`middleware.ts` now:
+
+- keeps the Supabase auth-cookie refresh inline so the middleware function has no project-alias (`@/…`) imports that the edge bundler cannot resolve;
+- keeps the route-protection logic (app/auth/creator/admin/protected Study prefixes), redirects, and security headers;
+- explicitly uses `runtime: 'experimental-edge'`, the only middleware runtime that packaged successfully for this Next.js/Vercel combination (Next 15.5 warns that the Edge runtime is deprecated in favour of Node.js middleware, but the Node path repeatedly failed to load the generated middleware module);
+- uses the full matcher excluding `_next/static`, `_next/image`, `favicon.ico`, `brand/`, and static asset extensions.
+
+Verified middleware execution on `/` through response headers: `X-Zimflix-Backend: setup-preview`, `X-Content-Type-Options: nosniff`, `X-Frame-Options: DENY`, `Referrer-Policy: strict-origin-when-cross-origin`, and `Permissions-Policy`.
+
+`lib/supabase/middleware.ts` remains unchanged for other consumers.
 
 ## Checks performed
 
 ### Passed
 
 - `git diff --check`.
-- JSON validation and source inspection of `package.json`, `middleware.ts`, `next.config.ts`, app server guards, `docs/HYPERAGENT_HANDOFF.md`, and relevant `@vercel/next` installed adapter source.
-- Confirmation from `git diff c3094a9` that `middleware.ts`, `package.json`, `next.config.ts`, and `package-lock.json` match known baseline `c3094a9`, which contains the patched **Next.js `15.5.29`**, `@next/*`, and `eslint-config-next` security update. The earlier vulnerable `15.5.6` source was replaced; production aliases were not checked or changed.
-- **Vercel remote `npm run build`.**
-- **Vercel remote linting** (`Linting` in `next build`).
-- **Vercel remote type checking** (`Checking validity of types` in `next build`).
-- **47 generated routes**; build output reports `Generating static pages (47/47)`, plus middleware.
-- Static public asset check: `/brand/brand-tokens.json` returned the approved Zimflix v1.3 asset; no content was altered.
-- Failed diagnostic routes, temporary `postbuild` instrumentation, generated inspection scripts, test middleware, and uncommitted test artifacts were removed; failed experimental commits were reverted in committed history rather than rewritten or force-pushed.
-- Committed source + pushed branch `feat/streaming-web-client` to `fork`.
+- Vercel remote `npm run build` with Next.js `15.5.29`.
+- Vercel remote linting and type checking during `next build`.
+- **47 generated routes** plus middleware.
+- `vercel inspect`: deployment Ready.
+- Runtime checks through the protection bypass for `/`, `/platform`, `/study`, `/creators`, `/about`, `/faq`, `/updates`, `/login`, `/admin`: HTTP 200, `Zimflix` present, no forbidden error strings.
+- Middleware headers present on `/` (see above).
+- Approved brand asset served unchanged (`/brand/brand-tokens.json`).
+- Temporary diagnostic files, test middleware, and inspection scripts removed; no `.next`, `.vercel`, screenshots, scratch files, or secrets committed.
 
-### Failed / not completed
+### Not completed
 
-- **Runtime verification failed.** All required tested pages returned Vercel `MIDDLEWARE_INVOCATION_FAILED`, HTTP 500, not rendered Zimflix content:
-  - `/`
-  - `/platform`
-  - `/study`
-  - `/creators`
-  - `/about`
-  - `/faq`
-  - `/updates`
-  - `/login`
-  - `/admin`
-- Checks for rendered `Zimflix`, `MIDDLEWARE_INVOCATION_FAILED`, `Internal Server Error`, and `Cannot use import statement outside a module` were run; rendered `Zimflix`, `MIDDLEWARE_INVOCATION_FAILED`, and `Cannot use import statement outside a module` checks failed. `MIDDLEWARE_INVOCATION_FAILED` and a server error response were observed; `Internal Server Error` specifically was not shown in the response body, but runtime verification did not pass. No horizontal-overflow, browser console, accessibility, light/dark, mobile, reduced-motion, authentication, creator, admin, or Supabase runtime checks can be inferred from build success.
-- **Actual runtime logs.** `/var/task/middleware.js`, `serverless-middleware`, `nodejs26.x`, generated first line `import { NextResponse } from 'next/server';`, then `SyntaxError: Cannot use import statement outside a module`; Node warning requests `"type": "module"` or `.mjs`; application exits with code 1. No application route logs are reached.
-- **Investigations that did not resolve runtime**, without shipping their changes: repo-wide `"type": "module"`, `next/server.js`, explicit relative ESM + `extensionAlias`, removing `@/`, self-contained session middleware, matcher restriction, minimal `middleware`, Node middleware `config.runtime = 'nodejs'`, `experimental.nodeMiddleware`, removing middleware (in a separate test, rendered checks then failed `NOT_FOUND`; final repo restores middleware), and CJS/ESM generated-output inspection. Failed experiments were reverted. Under type module, a separate failure progressed to `@/lib`, then `No exports found in module`, but no tested configuration satisfied rendered + forbidden-error checks. Failed builds were not represented as successes.
-- **Local repo checks not completed in this environment.** `npm run lint`, `npm run typecheck`, `npm run build`, and test execution (no test script exists in `package.json`) were not runnable locally because `node_modules` is incomplete. Repeated `npm ci` / `npm ci --prefer-offline` / alternate-cache attempts timed out; cancelled installs left `node_modules` partial. **Vercel's remote checks passed**, but that is not a substitute for local checks or runtime success. No packages or lockfile entries were changed by the failed local restoration attempts.
-- **Connected QA not completed:** no Supabase restoration, schema/RLS/data inspection, additive migration staging/application, production/staging environment, verified admin/creator roles, real auth session, licensed media, contact/email, or production verification. No Supabase project was created or modified.
-
-## Root cause status
-
-The immediate verified blocker is **Vercel-generated `/var/task/middleware.js` failing to load as ESM/CJS-compatible output before application middleware runs**. Remote Next.js lint/typecheck/build and app route generation succeed; runtime rendering is blocked. No unsupported Next.js 15.5 `nodeMiddleware`, `proxy`, generated-output patch, secret change, production deployment, or known-broken shipping claim is made.
+- **Local `npm run lint`, `npm run typecheck`, `npm run build`, and tests** could not run in this environment: `node_modules` is incomplete and repeated `npm ci` attempts (including offline/alternate cache modes) timed out. Vercel's remote checks passed, but they do not replace local verification. There is no test script in `package.json`.
+- Full browser QA (console, horizontal overflow, light/dark, mobile, reduced motion, accessibility, keyboard/screen reader) was not re-run against this preview. Earlier local browser smoke checks were positive but predate the current changes.
+- Connected Supabase auth, waitlist, RLS, admin/creator roles, duplicate handling, CSV export, and contact delivery are untested because the Supabase project is unreachable/inactive in this environment.
+- No production verification or deployment was performed.
 
 ## Remaining blockers
 
-1. **Resolve generated middleware packaging/runtime** with supported Next.js `15.5.29` + Vercel output inspection; preserve session refresh, route protection, security headers, matcher, Supabase auth behavior, `X-Zimflix-Backend`, and no secret exposure; prove rendered `Zimflix`, forbidden errors absent, `/`, `/platform`, `/study`, `/creators`, `/about`, `/faq`, `/updates`, `/login`, `/admin`, protected `/admin/waitlist/export`, `/study/lesson/[slug]`, `/creator`, and server-side denial for anonymous/unauthorized users. Re-run local checks with restored dependencies + remote checks + runtime + mobile/light/dark/accessibility/reduced-motion checks.
-2. **Repository access:** pushed to personal `fork`, not `origin`; `kayslameck5/zimflix` pull-only; original `docs/HYPERAGENT_HANDOFF` complete ZIP not supplied; no `origin/main`, PR, or production permission.
-3. **Supabase:** `vqsulwwcrirxbymdhdul.supabase.co` unreachable/inactive in prior checks; no real `waitlist_signups`, RLS, grants, triggers, data, auth, admin/creator roles, or existing policy names inspected. Proposed `supabase/migrations/202612100001_platform_core.sql` remains **additive and unapplied**; preserve `waitlist_signups`, existing data, RLS, history. Original `supabase/migrations/202611190001_create_waitlist.sql` remains.
-4. **Backend/env:** `NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY`, `SUPABASE_SERVICE_ROLE_KEY`, `ADMIN_EMAILS`, verified admin/creator, `SITE_URL`, verified domain/email, `Resend`, webhook secret/config, contact inbox, contact delivery, consent/rate-limit/retention/unsubscribe workflows, matching generated DB types, and connected staging remain unverified. Service-role, email, webhook secrets stay server-only.
-5. **Content + product scope:** no verified licensed titles/shorts/music/podcasts/sports/artwork/captions/transcripts/audio, CDN/DRM/signed delivery/transcoding, real HLS/progressive assets, creator uploads/publishing/moderation/analytics/payouts, verified Study syllabus versions/resources/exam-board permissions, chiShona/isiNdebele native review, commerce/sellers/stock/prices/payments/orders/returns/taxes/fulfilment/disputes, checkout, virtual gifts, data zero-rating, telecom deals, ads, revenue, users, testimonials, partners, launch dates, app-store apps, legal/privacy/security/accessibility review, or public-launch approval.
-6. **Production:** no production deployment; explicit production approval, successful preview + staging runtime verification, review, and security/legal readiness are required. No `vercel deploy --prod`, `git push main`, force-push, irreversible action, credential change, or migration was performed.
+1. **Supabase:** restore/inspect the project, real schema/data/RLS/grants/triggers, auth settings, admin and creator roles; stage and verify the additive migration; keep `waitlist_signups` intact.
+2. **Environment/secrets:** Supabase URL/key, service role, `ADMIN_EMAILS`, verified sender domain, Resend/webhook, contact inbox, `SITE_URL`.
+3. **Content/rights:** licensed catalogue/media/CDN/captions, cleared creator/artist/educator/seller rights, Study syllabus versions and exam-board permissions, native-language review.
+4. **Commerce/creator operations:** checkout, payouts, seller verification, uploads, moderation, analytics are not live and are out of this deployment's verified scope.
+5. **Repository access:** `kayslameck5/zimflix` remains pull-only; work is pushed to the personal fork. No PR/merge to `origin/main`.
+6. **Production:** requires explicit approval plus runtime verification on the production target; `vercel deploy --prod` was not run.
+7. **Follow-ups:** migrate middleware off the deprecated Edge runtime when the Node middleware packaging issue is resolved; restore local dependencies and run the full local/browser/accessibility suite; consider pinning the project Node.js version (currently `26.x`) if compatibility issues appear.
 
 ## Security notes
 
-- Failed diagnostic instrumentation printed only sanitized output except one accidental raw inspection of Next's ephemeral generated `middleware-manifest` keys in a temporary terminal check; generated key values were not committed, shared in this report, or intentionally persisted. Temporary local output/log files created for diagnostics were removed. **No secrets were added to source, Git commits, Vercel environment, or deployment outputs intentionally.**
-- No `.env.local`, `.vercel`, generated `.next`, scratch output, test screenshots, generated test data, or temporary diagnostic source is committed.
-- Application source retains server-side `requireAdminViewer`, `requireCreatorViewer`, app-level session checks, admin `waitlist` server checks, protected Study routing, and no client-only authorization claim. These checks cannot be exercised because generated middleware currently blocks rendering; independent protected API checks remain implemented but connected authorization testing is pending.
-- Original `waitlist_signups`, insert-only anonymous permissions, duplicate handling intent, existing RLS, repository history, approved Zimflix v1.3 assets, gold Zimbabwe Bird artwork, brand tokens, light/dark/system theme, reduced motion, honest unavailable/empty states, and truthful pre-launch boundaries remain intact; no copy feature was converted into a live claim.
+- Admin authorization remains server-side (`requireAdminViewer`), creator access server-side (`requireCreatorViewer`), and the app layout enforces a session when Supabase is configured.
+- No service-role, Supabase secret, Resend, webhook, admin token, or bypass secret was printed or committed.
+- Deployment Protection was left unchanged.
+- No destructive database action, force-push, production promotion, or credential change was made.

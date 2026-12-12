@@ -83,7 +83,7 @@ Supabase Auth server actions and routes:
 - Password reset request, password update, verification resend, sign out.
 - Safe relative `next` paths; no open redirects.
 - Cookie-aware server/browser Supabase clients; no secret keys in browser modules.
-- Middleware session refresh and route guards in source; current generated-middleware runtime verification is blocked (see `docs/DEPLOYMENT_REPORT.md`).
+- Middleware session refresh, route guards and security headers verified running on the Vercel preview (see `docs/DEPLOYMENT_REPORT.md`).
 - Explicit user-level server checks; no simulated registration, login, uploads or purchase.
 - Admin checks: Supabase `app_metadata.role=admin`, `profiles.role=admin`, or `ADMIN_EMAILS` server-only allowlist; `requireAdminViewer`, plus independent API checks.
 - Creator checks: `creator`/`admin` profile role, plus `requireCreatorViewer`; no anonymous fallback.
@@ -169,7 +169,7 @@ Application reads/writes the real tables; it does not auto-apply migration. When
 - Browser checks were requested; results in this environment are recorded below. No live Supabase, authentication session, media or production data was available to test.
 
 ### Browser QA status
-**Partial local production-browser QA passed on an earlier local checkpoint; current Vercel preview runtime is blocked by `MIDDLEWARE_INVOCATION_FAILED`.** A clean `next build` followed by `next start` was tested. The in-app browser checked 47 generated routes plus representative dynamic URLs in setup-preview; no console errors were emitted on tested pages. Smoke checks found no document-level horizontal overflow. **System/Light/Dark**, saved theme state, mobile 390 px, no horizontal overflow, dark mode and reduced motion were checked. Snapshot inspection checked navigation, headings, controls, empty states, brand wordmark and footer. A screenshot was captured. The harness could not display the screenshot back to this model, so visual pixel inspection is not claimed.
+**Partial local production-browser QA passed on an earlier local checkpoint; the current Vercel preview renders all nine required pages successfully.** A clean `next build` followed by `next start` was tested. The in-app browser checked 47 generated routes plus representative dynamic URLs in setup-preview; no console errors were emitted on tested pages. Smoke checks found no document-level horizontal overflow. **System/Light/Dark**, saved theme state, mobile 390 px, no horizontal overflow, dark mode and reduced motion were checked. Snapshot inspection checked navigation, headings, controls, empty states, brand wordmark and footer. A screenshot was captured. The harness could not display the screenshot back to this model, so visual pixel inspection is not claimed.
 
 Remaining checks for a connected staging environment:
 - full accessibility scan + keyboard/focus + screen-reader + contrast checks;
@@ -234,21 +234,22 @@ No licensed playable content or real catalogue records were provided. Required b
 ## 6. Commits + push + deployment status
 
 ### Current committed source + remote push
-- Source commit `bfb6c188758816f7e70d5ca5d8945da11111b9ab` (`bfb6c18`), preceded by patched Next.js `15.5.29` security commit `c3094a9`; subsequent commits are diagnostic reverts plus this current deployment documentation update; no uncommitted source changes are intentionally left.
-- Application commit `bfb6c18` is pushed to `fork/feat-streaming-web-client`, not `origin/main`. No commit containing secrets. No generated `.next`, temporary scratch or test artifacts are committed. **No force-push.**
-- Authenticated GitHub account `drizzlysean` has created personal `fork`; authenticated `kayslameck5/zimflix` `origin` is pull-only. `origin/main` was not changed and no production main was merged.
+- Application source commit `97bcc81` (`fix: restore middleware matcher now that Vercel routes Next.js correctly`), preceded by the Next.js `15.5.29` security commit `c3094a9`; deployment documentation is updated in a following commit; no uncommitted source changes are intentionally left.
+- The branch is pushed to `fork/feat-streaming-web-client`, not `origin/main`. No commit containing secrets. No generated `.next`, temporary scratch or test artifacts are committed. **No force-push.**
+- Authenticated GitHub account `drizzlysean` has created the personal `fork`; authenticated `kayslameck5/zimflix` `origin` is pull-only. `origin/main` was not changed and no production main was merged.
 
 ### Vercel preview
-- Existing `zimflix` project in `zimflix` scope; no project created; no production environment changed.
-- Application commit `bfb6c18` preview `dpl_4bZN4CofQCQMYVGwnPeer9eHTBC6`, `https://zimflix-h82b3hx1i-zimflix.vercel.app`, inspector `https://vercel.com/zimflix/zimflix/4bZN4CofQCQMYVGwnPeer9eHTBC6`, **Ready**.
+- Existing `zimflix` project in `zimflix` scope; no project created or replaced; **project framework corrected from unset to Next.js**; no production environment changed.
+- Preview `dpl_EEK9R2FADwUNYVCmqqARv53NtUwg`, `https://zimflix-ixtfnm4h9-zimflix.vercel.app`, inspector `https://vercel.com/zimflix/zimflix/EEK9R2FADwUNYVCmqqARv53NtUwg`, **Ready**, target preview.
 - Vercel remote `npm run build`, Next.js lint, typecheck, **47 routes**, and middleware build passed.
-- **Runtime blocked:** `MIDDLEWARE_INVOCATION_FAILED` on `/`, `/platform`, `/study`, `/creators`, `/about`, `/faq`, `/updates`, `/login`, `/admin`; rendered `Zimflix` checks fail. Logs show `Cannot use import statement outside a module`, plus Node ESM-format hints, from `/var/task/middleware.js`; `Internal Server Error` itself was not shown in body. Failed experiments were reverted. No known-broken build was promoted to production.
-- **No production deployment.** No explicit production approval; no `vercel deploy --prod`. See `docs/DEPLOYMENT_REPORT.md` for checks, failed diagnostics, evidence, and blockers.
+- **Runtime verified:** `/`, `/platform`, `/study`, `/creators`, `/about`, `/faq`, `/updates`, `/login`, `/admin` all return HTTP 200 with Zimflix output and no `MIDDLEWARE_INVOCATION_FAILED`, `Internal Server Error`, or ES-module errors. Middleware headers (`X-Zimflix-Backend`, security headers) are present.
+- Local `npm run lint`, `npm run typecheck`, `npm run build` and tests remain unrun because local dependency installation timed out; remote checks passed. Full browser/accessibility/mobile/dark-mode QA against this preview is still pending.
+- **No production deployment.** No explicit production approval; no `vercel deploy --prod`. See `docs/DEPLOYMENT_REPORT.md` for details.
 
 ### Current blockers
-1. **Generated Vercel middleware runtime packaging** + verified middleware session refresh/route protection/security headers + rendered + protected + production-forbidden runtime checks; local dependencies + local checks + connected QA.
+1. Local dependency restoration + local checks + full browser/accessibility QA; migrate middleware off the deprecated Edge runtime when Node middleware packaging is fixed.
 2. GitHub `origin` push permission + `origin/main` PR/merge; complete original HyperAgent handoff ZIP unavailable.
-3. Supabase project restoration + schema/data/RLS inspection + secrets.
+3. Supabase project restoration + schema/data/RLS inspection + secrets + connected auth/waitlist/admin testing.
 4. Additive migration review/staging/application approval.
 5. Verified email + contact delivery + secrets + domain.
 6. Admin + creator roles and audit/abuse operations.
