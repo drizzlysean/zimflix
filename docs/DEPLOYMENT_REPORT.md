@@ -8,25 +8,28 @@
 
 **Vercel project:** existing `zimflix` in scope `zimflix`; no project created or replaced
 
-**Deployment type:** preview only; production was not deployed
+**Deployment type:** preview and production; production promoted after explicit user approval
 
 **No secrets, production migration, Supabase policy, or licensed content changes were made.**
 
 ## Result
 
-The preview is **active and rendering**: all nine required pages return HTTP 200 with Zimflix output and no `MIDDLEWARE_INVOCATION_FAILED`, `Internal Server Error`, or ES-module errors.
+The site is **active and rendering** on preview and production: all nine required pages return HTTP 200 with Zimflix output and no `MIDDLEWARE_INVOCATION_FAILED`, `Internal Server Error`, or ES-module errors.
 
 | Field | Verified value |
 |---|---|
-| Application commit | `97bcc81` (see the final documentation commit for the current HEAD) |
-| Deployment ID | `dpl_EEK9R2FADwUNYVCmqqARv53NtUwg` |
-| Preview URL | https://zimflix-ixtfnm4h9-zimflix.vercel.app |
-| Inspector URL | https://vercel.com/zimflix/zimflix/EEK9R2FADwUNYVCmqqARv53NtUwg |
-| Target | `preview` (not production) |
+| Application commit | `24368ce` (final documentation commit follows) |
+| Production deployment ID | `dpl_23fcvs7QAhJuTDcE9Z4B7KPALkYE` |
+| Production URL | https://zimflix-self.vercel.app |
+| Existing handoff alias | https://zimflix-zimflix.vercel.app (verified rendering) |
+| Deployment URL | https://zimflix-i2m1aaeh2-zimflix.vercel.app |
+| Inspector URL | https://vercel.com/zimflix/zimflix/23fcvs7QAhJuTDcE9Z4B7KPALkYE |
+| Target | `production` |
 | Build status | `READY` |
 | Framework | Next.js `15.5.29` |
+| Last verified preview | `dpl_CYbf2e7wcbT9m3W3FEywoE3eSFk8`, https://zimflix-33nrjcixy-zimflix.vercel.app |
 
-`vercel inspect` reported Ready for `dpl_EEK9R2FADwUNYVCmqqARv53NtUwg`. Deployment Protection was not changed; checks used the project's existing automation protection bypass, read in memory and never printed.
+`vercel inspect` reported Ready for the preview, and the production deployment completed as `READY` with `target: production`. Deployment Protection was not changed; preview checks used the project's existing automation protection bypass, read in memory and never printed.
 
 ## Root cause
 
@@ -61,6 +64,7 @@ Verified middleware execution on `/` through response headers: `X-Zimflix-Backen
 - **47 generated routes** plus middleware.
 - `vercel inspect`: deployment Ready.
 - Runtime checks through the protection bypass for `/`, `/platform`, `/study`, `/creators`, `/about`, `/faq`, `/updates`, `/login`, `/admin`: HTTP 200, `Zimflix` present, no forbidden error strings.
+- Production deployment `dpl_23fcvs7QAhJuTDcE9Z4B7KPALkYE` ready and aliased; plain public HTTPS checks on `zimflix-self.vercel.app`, `zimflix-zimflix.vercel.app`, and the deployment URL returned HTTP 200 with Zimflix output, no protection login and no forbidden errors. The same nine pages passed on `zimflix-self.vercel.app`.
 - Middleware headers present on `/` (see above).
 - Approved brand asset served unchanged (`/brand/brand-tokens.json`).
 - Temporary diagnostic files, test middleware, and inspection scripts removed; no `.next`, `.vercel`, screenshots, scratch files, or secrets committed.
@@ -70,7 +74,7 @@ Verified middleware execution on `/` through response headers: `X-Zimflix-Backen
 - **Local `npm run lint`, `npm run typecheck`, `npm run build`, and tests** could not run in this environment: `node_modules` is incomplete and repeated `npm ci` attempts (including offline/alternate cache modes) timed out. Vercel's remote checks passed, but they do not replace local verification. There is no test script in `package.json`.
 - Full browser QA (console, horizontal overflow, light/dark, mobile, reduced motion, accessibility, keyboard/screen reader) was not re-run against this preview. Earlier local browser smoke checks were positive but predate the current changes.
 - Connected Supabase auth, waitlist, RLS, admin/creator roles, duplicate handling, CSV export, and contact delivery are untested because the Supabase project is unreachable/inactive in this environment.
-- No production verification or deployment was performed.
+- Full browser QA against production (console, light/dark, mobile, reduced motion, accessibility, keyboard/screen reader) was not re-run.
 
 ## Remaining blockers
 
@@ -79,7 +83,7 @@ Verified middleware execution on `/` through response headers: `X-Zimflix-Backen
 3. **Content/rights:** licensed catalogue/media/CDN/captions, cleared creator/artist/educator/seller rights, Study syllabus versions and exam-board permissions, native-language review.
 4. **Commerce/creator operations:** checkout, payouts, seller verification, uploads, moderation, analytics are not live and are out of this deployment's verified scope.
 5. **Repository access:** `kayslameck5/zimflix` remains pull-only; work is pushed to the personal fork. No PR/merge to `origin/main`.
-6. **Production:** requires explicit approval plus runtime verification on the production target; `vercel deploy --prod` was not run.
+6. **Production follow-up:** production is live and verified for this commit, but requires Supabase/email/content readiness, legal/accessibility review, and monitoring before it can be called launch-ready.
 7. **Follow-ups:** migrate middleware off the deprecated Edge runtime when the Node middleware packaging issue is resolved; restore local dependencies and run the full local/browser/accessibility suite; consider pinning the project Node.js version (currently `26.x`) if compatibility issues appear.
 
 ## Security notes

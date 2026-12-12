@@ -238,13 +238,13 @@ No licensed playable content or real catalogue records were provided. Required b
 - The branch is pushed to `fork/feat-streaming-web-client`, not `origin/main`. No commit containing secrets. No generated `.next`, temporary scratch or test artifacts are committed. **No force-push.**
 - Authenticated GitHub account `drizzlysean` has created the personal `fork`; authenticated `kayslameck5/zimflix` `origin` is pull-only. `origin/main` was not changed and no production main was merged.
 
-### Vercel preview
+### Vercel preview + production
 - Existing `zimflix` project in `zimflix` scope; no project created or replaced; **project framework corrected from unset to Next.js**; no production environment changed.
 - Preview `dpl_EEK9R2FADwUNYVCmqqARv53NtUwg`, `https://zimflix-ixtfnm4h9-zimflix.vercel.app`, inspector `https://vercel.com/zimflix/zimflix/EEK9R2FADwUNYVCmqqARv53NtUwg`, **Ready**, target preview.
 - Vercel remote `npm run build`, Next.js lint, typecheck, **47 routes**, and middleware build passed.
 - **Runtime verified:** `/`, `/platform`, `/study`, `/creators`, `/about`, `/faq`, `/updates`, `/login`, `/admin` all return HTTP 200 with Zimflix output and no `MIDDLEWARE_INVOCATION_FAILED`, `Internal Server Error`, or ES-module errors. Middleware headers (`X-Zimflix-Backend`, security headers) are present.
 - Local `npm run lint`, `npm run typecheck`, `npm run build` and tests remain unrun because local dependency installation timed out; remote checks passed. Full browser/accessibility/mobile/dark-mode QA against this preview is still pending.
-- **No production deployment.** No explicit production approval; no `vercel deploy --prod`. See `docs/DEPLOYMENT_REPORT.md` for details.
+- **Production deployed after explicit user approval:** `dpl_23fcvs7QAhJuTDcE9Z4B7KPALkYE`, https://zimflix-self.vercel.app, with the existing handoff alias https://zimflix-zimflix.vercel.app also verified. Public checks returned HTTP 200 with Zimflix output for both aliases and all nine required pages; no protection login or forbidden errors. See `docs/DEPLOYMENT_REPORT.md`.
 
 ### Current blockers
 1. Local dependency restoration + local checks + full browser/accessibility QA; migrate middleware off the deprecated Edge runtime when Node middleware packaging is fixed.
@@ -255,7 +255,7 @@ No licensed playable content or real catalogue records were provided. Required b
 6. Admin + creator roles and audit/abuse operations.
 7. Licensed catalogue + content + rights + CDN + processed media + accessibility/captioning.
 8. Study curriculum + rights + subject review + native language review.
-9. Security/legal/accessibility/privacy review and staging QA + production approval.
+9. Security/legal/accessibility/privacy review and staging QA; production is live but not launch-ready.
 10. Any checkout/seller/payment requirement requires separate scope, licensed provider, legal terms, fraud protection and approval.
 
 ### Original baseline (superseded)
