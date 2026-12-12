@@ -19,6 +19,9 @@ import {
 } from 'lucide-react';
 import { Eyebrow, SectionHeading, UnavailableNotice } from '@/components/ui';
 import { PosterCard, Rail } from '@/components/media';
+import { CelebritySpotlight } from '@/components/discovery/celebrity-spotlight';
+import { MovieSection } from '@/components/discovery/movie-section';
+import { researchFilms, researchTalent } from '@/lib/content/research-pack';
 import { getViewer, viewerLabel } from '@/lib/auth/viewer';
 import { getHomeFeed, getUserLibraryCounts } from '@/lib/data/catalogue';
 
@@ -216,6 +219,21 @@ export default async function AppHomePage() {
           </ul>
         </details>
       )}
+
+      <MovieSection
+        eyebrow="Screen spotlight"
+        title="Zimbabwean film"
+        description="A visual first look from the Zimflix research pack."
+        items={researchFilms}
+        action={
+          <Link className="btn btn-secondary btn-sm" href="/browse#research-catalogue">
+            See all <ArrowRight size={14} aria-hidden="true" />
+          </Link>
+        }
+        note="Catalogue preview only. Rights clearance is pending and no playback is attached."
+      />
+
+      <CelebritySpotlight entries={researchTalent} />
 
       <SectionHeading
         eyebrow="Your space"

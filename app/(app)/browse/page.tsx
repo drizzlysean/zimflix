@@ -3,6 +3,9 @@ import Link from 'next/link';
 import { ArrowRight, Compass, Filter, Search } from 'lucide-react';
 import { EmptyState, PageHeader, UnavailableNotice } from '@/components/ui';
 import { PosterCard } from '@/components/media';
+import { ContentPosterGrid } from '@/components/discovery/content-poster-grid';
+import { MovieSection } from '@/components/discovery/movie-section';
+import { availableResearchEntries, researchFilms } from '@/lib/content/research-pack';
 import { listContent } from '@/lib/data/catalogue';
 import { contentKinds, statusLabels } from '@/lib/site';
 import { cn } from '@/lib/utils';
@@ -105,6 +108,27 @@ export default async function BrowsePage({
           }
         />
       )}
+
+      <section
+        className="discovery-section"
+        id="research-catalogue"
+        aria-labelledby="research-catalogue-title"
+      >
+        <div className="discovery-section-head">
+          <div>
+            <span className="eyebrow">Visual research pack</span>
+            <h2 id="research-catalogue-title">Zimbabwean screen &amp; talent</h2>
+            <p>
+              Poster and portrait previews supplied in the research pack. Only pack-provided
+              metadata is shown; rights clearance is pending and nothing here is playable.
+            </p>
+          </div>
+        </div>
+
+        <MovieSection eyebrow="Film spotlight" title="Featured films" items={researchFilms} />
+
+        <ContentPosterGrid entries={availableResearchEntries} />
+      </section>
 
     </div>
   );

@@ -20,6 +20,9 @@ import {
 } from 'lucide-react';
 import { BrandMark, FlagStripe } from '@/components/brand';
 import { Badge, Eyebrow, SectionHeading } from '@/components/ui';
+import { CelebritySpotlight } from '@/components/discovery/celebrity-spotlight';
+import { MovieSection } from '@/components/discovery/movie-section';
+import { researchFilms, researchTalent } from '@/lib/content/research-pack';
 import { WaitlistForm } from '@/components/waitlist-form';
 import { curricula, destinations } from '@/lib/site';
 
@@ -198,6 +201,29 @@ export default function HomePage() {
           ))}
         </div>
       </div>
+
+      <section className="section">
+        <div className="container">
+          <div className="discovery-panel">
+            <MovieSection
+              eyebrow="Zimbabwean screen"
+              title="Stories that put Zimbabwe on screen"
+              description="Film artwork from the Zimflix Visual Research Pack, presented as a first look at the screen catalogue."
+              items={researchFilms}
+              action={
+                <Link className="btn btn-secondary btn-sm" href="/browse#research-catalogue">
+                  Open discovery <ArrowRight size={14} aria-hidden="true" />
+                </Link>
+              }
+              note="Poster and portrait rights are pending clearance. These are catalogue previews, not playable titles."
+            />
+            <CelebritySpotlight
+              entries={researchTalent}
+              description="Actors, comedians, DJs and personalities featured in the research pack."
+            />
+          </div>
+        </div>
+      </section>
 
       <section className="section">
         <div className="container">

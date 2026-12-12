@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from 'next';
 import './globals.css';
 import './app-styles.css';
+import './discovery.css';
 import { Providers } from '@/components/providers';
 import { SITE } from '@/lib/site';
 

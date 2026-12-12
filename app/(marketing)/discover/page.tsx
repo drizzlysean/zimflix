@@ -2,6 +2,8 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import { ArrowRight, BookOpen, Compass, Heart, Languages, ListFilter, Search, Sparkles, UserRound } from 'lucide-react';
 import { Badge, Eyebrow, SectionHeading } from '@/components/ui';
+import { ContentPosterGrid } from '@/components/discovery/content-poster-grid';
+import { availableResearchEntries } from '@/lib/content/research-pack';
 import { FlagStripe } from '@/components/brand';
 
 export const metadata: Metadata = {
@@ -65,6 +67,17 @@ export default function DiscoverPage() {
               );
             })}
           </div>
+        </div>
+      </section>
+
+      <section className="section">
+        <div className="container">
+          <SectionHeading
+            eyebrow="Visual research"
+            title="Zimbabwean screen & talent."
+            description="Poster and portrait previews from the supplied research pack. Only pack-provided metadata is shown; rights clearance is pending and nothing here is playable."
+          />
+          <ContentPosterGrid entries={availableResearchEntries} />
         </div>
       </section>
 
