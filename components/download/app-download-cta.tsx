@@ -1,6 +1,7 @@
 'use client';
 
 import { useEffect, useState } from 'react';
+import Link from 'next/link';
 import { Smartphone } from 'lucide-react';
 import { detectDevicePlatform, type DevicePlatform } from '@/lib/device-platform';
 
@@ -26,10 +27,24 @@ export function AppDownloadCta({
         ? '/download#ios'
         : '/download';
 
-  return (
-    <a className={className} href={href} data-platform={platform}>
+  const content = (
+    <>
       {showIcon ? <Smartphone size={15} aria-hidden="true" /> : null}
       <span>{label}</span>
-    </a>
+    </>
+  );
+
+  if (platform === 'android') {
+    return (
+      <a className={className} href={href} data-platform={platform}>
+        {content}
+      </a>
+    );
+  }
+
+  return (
+    <Link className={className} href={href} data-platform={platform}>
+      {content}
+    </Link>
   );
 }

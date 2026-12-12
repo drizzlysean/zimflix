@@ -1,6 +1,7 @@
 'use client';
 
 import { useEffect, useState } from 'react';
+import Link from 'next/link';
 import {
   ArrowUpRight,
   Check,
@@ -116,9 +117,9 @@ export function AppDownload({
               ))}
 
             {platform === 'ios' && (
-              <a className="btn btn-secondary btn-lg" href="/#waitlist">
+              <Link className="btn btn-secondary btn-lg" href="/#waitlist">
                 Get launch updates
-              </a>
+              </Link>
             )}
 
             {platform === 'desktop' &&
@@ -139,9 +140,9 @@ export function AppDownload({
               </button>
             )}
 
-            <a className="btn btn-ghost btn-lg" href="/platform">
+            <Link className="btn btn-ghost btn-lg" href="/platform">
               Explore the platform
-            </a>
+            </Link>
           </div>
 
           <p className="app-download-fineprint">
