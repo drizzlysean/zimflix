@@ -2,8 +2,10 @@
 
 **Date:** 12 December 2026
 
-**Project reference:** `vqsulwwcrirxbymdhdul`  
-**Project URL:** `https://vqsulwwcrirxbymdhdul.supabase.co`  
+**Project reference:** `vqsulwwcrirxbymdhdul`
+
+**Project URL:** `https://vqsulwwcrirxbymdhdul.supabase.co`
+
 **Region:** `eu-central-1` (as supplied; not independently re-checked)
 
 ## What was verified
