@@ -20,6 +20,7 @@ import {
 } from 'lucide-react';
 import { BrandMark, FlagStripe } from '@/components/brand';
 import { Badge, Eyebrow, SectionHeading } from '@/components/ui';
+import { AppDownloadCta } from '@/components/download/app-download-cta';
 import { CelebritySpotlight } from '@/components/discovery/celebrity-spotlight';
 import { MovieSection } from '@/components/discovery/movie-section';
 import { researchFilms, researchTalent } from '@/lib/content/research-pack';
@@ -97,6 +98,7 @@ export default function HomePage() {
                 <Link className="btn btn-primary btn-lg" href="/platform">
                   Explore the platform <ArrowRight size={16} aria-hidden="true" />
                 </Link>
+                <AppDownloadCta className="btn btn-secondary btn-lg" />
                 <Link className="btn btn-secondary btn-lg" href="#waitlist">
                   Join the waitlist
                 </Link>

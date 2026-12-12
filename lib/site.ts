@@ -216,6 +216,7 @@ export const footerGroups = [
       { href: '/study', label: 'Zimflix Study' },
       { href: '/pricing', label: 'Pricing status' },
       { href: '/updates', label: 'Updates' },
+      { href: '/download', label: 'Get the app' },
     ],
   },
   {

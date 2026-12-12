@@ -55,19 +55,25 @@
 
 .discovery-track {
   display: flex;
-  gap: 14px;
   margin: 0;
   padding: 4px 2px 12px;
   overflow-x: auto;
   overscroll-behavior-x: contain;
-  scroll-snap-type: x mandatory;
   scrollbar-width: none;
   -webkit-overflow-scrolling: touch;
-  list-style: none;
 }
 
 .discovery-track::-webkit-scrollbar {
   display: none;
+}
+
+.discovery-set {
+  display: flex;
+  flex: 0 0 auto;
+  gap: 14px;
+  margin: 0;
+  padding: 0 14px 0 0;
+  list-style: none;
 }
 
 .discovery-track:focus-visible {
@@ -78,7 +84,6 @@
 
 .discovery-item {
   flex: 0 0 auto;
-  scroll-snap-align: start;
 }
 
 .movie-carousel .discovery-item {
@@ -485,7 +490,12 @@
   }
 
   .discovery-track {
+    gap: 0;
+  }
+
+  .discovery-set {
     gap: 10px;
+    padding-right: 10px;
   }
 
   .movie-carousel .discovery-item {

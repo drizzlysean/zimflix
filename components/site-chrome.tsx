@@ -14,6 +14,7 @@ import {
   X,
 } from 'lucide-react';
 import { BrandLockup, FlagStripe } from '@/components/brand';
+import { AppDownloadCta } from '@/components/download/app-download-cta';
 import { usePreferences, type ThemeMode } from '@/components/providers';
 import {
   footerGroups,
@@ -158,6 +159,7 @@ export function MarketingHeader() {
               {item.label}
             </Link>
           ))}
+          <AppDownloadCta className="nav-link header-app-link" label="Try our app" />
         </nav>
         <div className="header-actions">
           <Link className="icon-btn header-search" href="/search" aria-label="Search Zimflix">
@@ -201,6 +203,7 @@ export function MarketingHeader() {
               </Link>
             </nav>
             <div className="mobile-sheet-actions">
+              <AppDownloadCta className="btn btn-secondary btn-lg btn-block" />
               <Link href="/register" className="btn btn-primary btn-lg btn-block">
                 Create an account
               </Link>
@@ -240,6 +243,7 @@ export function MarketingFooter() {
               and local discovery in one home.
             </p>
             <FlagStripe className="footer-flag" />
+            <AppDownloadCta className="footer-app-cta" />
           </div>
           <div className="footer-links">
             {footerGroups.map((group) => (
