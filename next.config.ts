@@ -3,6 +3,7 @@ import type { NextConfig } from 'next';
 const nextConfig: NextConfig = {
   poweredByHeader: false,
   images: { unoptimized: true },
+  experimental: { nodeMiddleware: true },
   webpack(config) {
     config.resolve ??= {};
     config.resolve.extensionAlias = {
