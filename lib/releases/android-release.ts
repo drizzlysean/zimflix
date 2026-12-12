@@ -51,7 +51,7 @@ const MANIFEST_ASSET = 'zimflix-android-release.json';
 export const RELEASE_CACHE_SECONDS = 300;
 
 function releasesRepo() {
-  return process.env.GITHUB_RELEASES_REPO?.trim() || 'kayslameck5/zimflix';
+  return process.env.GITHUB_RELEASES_REPO?.trim() || 'drizzlysean/zimflix-mobile';
 }
 
 function githubHeaders(): HeadersInit {

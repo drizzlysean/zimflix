@@ -21,7 +21,7 @@ Components:
 
 ## Release contract
 
-The resolver reads GitHub Releases for `GITHUB_RELEASES_REPO` (default `kayslameck5/zimflix`). Only releases that are:
+The resolver reads GitHub Releases for `GITHUB_RELEASES_REPO` (default `drizzlysean/zimflix-mobile`). Only releases that are:
 
 - not drafts,
 - not prereleases,
@@ -52,7 +52,7 @@ Values above are illustrative only. The release workflow must generate them from
 
 | Variable | Scope | Purpose |
 |---|---|---|
-| `GITHUB_RELEASES_REPO` | server | `owner/repo` holding Android releases; defaults to `kayslameck5/zimflix` |
+| `GITHUB_RELEASES_REPO` | server | `owner/repo` holding Android releases; defaults to `drizzlysean/zimflix-mobile` |
 | `GITHUB_RELEASES_TOKEN` | server only | Optional read token if the releases repository is private. Never expose with `NEXT_PUBLIC_`. |
 
 Responses are cached for 300 seconds (`revalidate` / `s-maxage`), limiting GitHub API calls. `/download/android` is a 503 with `Retry-After` when no valid release exists. `/api/app-version` returns `available: false` with `not-published`, `invalid-release` or `feed-unavailable`.
@@ -73,7 +73,7 @@ Responses are cached for 300 seconds (`revalidate` / `s-maxage`), limiting GitHu
 
 ## Not implemented / blocked
 
-The following require the actual mobile application, which is **not in this repository** (`kayslameck5/zimflix` contains only AGENTS/README/docs/prompts on `main`):
+The following require the actual mobile application, which lives in the separate `drizzlysean/zimflix-mobile` repository (it was **empty** when inspected on 12 December 2026; nothing was merged into the website repository):
 
 - Expo/React Native audit and Supabase mobile integration.
 - Android release build (Gradle or EAS).
@@ -84,7 +84,7 @@ The following require the actual mobile application, which is **not in this repo
 
 Required from the project owner:
 
-1. Exact location/repository of the Expo/React Native application.
-2. Approval and secure provisioning of the Android signing identity if none exists.
-3. Confirmation of the public releases repository (or a secure private distribution design).
-4. Supabase dashboard access for the shared backend.
+1. Push the Expo/React Native source into `drizzlysean/zimflix-mobile` (the repository is currently empty).
+2. Signing is approved; provide secure Expo/EAS access (for example an `EXPO_TOKEN` in GitHub Actions) or confirm where existing EAS credentials are managed.
+3. Confirmed: public releases repository `drizzlysean/zimflix-mobile`.
+4. Supabase dashboard access is available; the shared backend is `vqsulwwcrirxbymdhdul`.
