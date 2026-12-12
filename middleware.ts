@@ -1,5 +1,5 @@
-import { NextResponse, type NextRequest } from 'next/server';
-import { updateSession } from '@/lib/supabase/middleware';
+import { NextResponse, type NextRequest } from 'next/server.js';
+import { updateSession } from '@/lib/supabase/middleware.js';
 
 const APP_PREFIXES = [
   '/home',
