@@ -131,9 +131,7 @@ export async function middleware(request: NextRequest) {
 
 export const config = {
   runtime: 'experimental-edge',
-  // Vercel's Edge middleware runtime currently fails before user code runs
-  // (ReferenceError: __dirname). Keep the guard code for when the platform
-  // issue is resolved, but do not route real requests through it. Server-side
-  // layout, admin and creator checks remain the enforced authorization layer.
-  matcher: ['/__zimflix_middleware_probe'],
+  matcher: [
+    '/((?!_next/static|_next/image|favicon.ico|brand/|.*\\.(?:svg|png|jpg|jpeg|gif|webp|avif|ico|css|js|map|txt|xml|woff2?)$).*)',
+  ],
 };
