@@ -83,7 +83,7 @@ Supabase Auth server actions and routes:
 - Password reset request, password update, verification resend, sign out.
 - Safe relative `next` paths; no open redirects.
 - Cookie-aware server/browser Supabase clients; no secret keys in browser modules.
-- Middleware session refresh and route guards.
+- Middleware session refresh and route guards in source; current generated-middleware runtime verification is blocked (see `docs/DEPLOYMENT_REPORT.md`).
 - Explicit user-level server checks; no simulated registration, login, uploads or purchase.
 - Admin checks: Supabase `app_metadata.role=admin`, `profiles.role=admin`, or `ADMIN_EMAILS` server-only allowlist; `requireAdminViewer`, plus independent API checks.
 - Creator checks: `creator`/`admin` profile role, plus `requireCreatorViewer`; no anonymous fallback.
@@ -169,7 +169,7 @@ Application reads/writes the real tables; it does not auto-apply migration. When
 - Browser checks were requested; results in this environment are recorded below. No live Supabase, authentication session, media or production data was available to test.
 
 ### Browser QA status
-**Partial local production-browser QA passed.** A clean `next build` followed by `next start` was tested. The in-app browser checked 47 generated routes plus representative dynamic URLs in setup-preview; no console errors were emitted on tested pages. Smoke checks found no document-level horizontal overflow. **System/Light/Dark**, saved theme state, mobile 390 px, no horizontal overflow, dark mode and reduced motion were checked. Snapshot inspection checked navigation, headings, controls, empty states, brand wordmark and footer. A screenshot was captured. The harness could not display the screenshot back to this model, so visual pixel inspection is not claimed.
+**Partial local production-browser QA passed on an earlier local checkpoint; current Vercel preview runtime is blocked by `MIDDLEWARE_INVOCATION_FAILED`.** A clean `next build` followed by `next start` was tested. The in-app browser checked 47 generated routes plus representative dynamic URLs in setup-preview; no console errors were emitted on tested pages. Smoke checks found no document-level horizontal overflow. **System/Light/Dark**, saved theme state, mobile 390 px, no horizontal overflow, dark mode and reduced motion were checked. Snapshot inspection checked navigation, headings, controls, empty states, brand wordmark and footer. A screenshot was captured. The harness could not display the screenshot back to this model, so visual pixel inspection is not claimed.
 
 Remaining checks for a connected staging environment:
 - full accessibility scan + keyboard/focus + screen-reader + contrast checks;
@@ -192,7 +192,7 @@ Remaining checks for a connected staging environment:
 - No real CDN, licensed streams, captions, audio, artwork or metadata.
 - No payment/checkout/seller verification; no such functionality is claimed.
 - No app-store/mobile/desktop app.
-- No production Vercel authentication/deployment.
+- No production Vercel verification; current runtime-blocked preview + remote checks are documented above; no production verification performed.
 - No test suite existed in the original repository; no fake tests were added.
 
 ---
@@ -233,31 +233,32 @@ No licensed playable content or real catalogue records were provided. Required b
 
 ## 6. Commits + push + deployment status
 
-### Local commits
-- `d960bbd` — upstream HyperAgent handoff/docs baseline.
-- `e69140c` — original Zimflix launch-site source baseline.
-- `28404b2` — connect upstream repository history / current checkpoint baseline.
-- **This implementation** is committed locally as `feat: build complete Zimflix web client` (hash recorded in `git log` after commit); no uncommitted source changes are intentionally left.
+### Current committed source + remote push
+- Source commit `bfb6c188758816f7e70d5ca5d8945da11111b9ab` (`bfb6c18`), preceded by patched Next.js `15.5.29` security commit `c3094a9`; subsequent commits are diagnostic reverts plus this current deployment documentation update; no uncommitted source changes are intentionally left.
+- Application commit `bfb6c18` is pushed to `fork/feat-streaming-web-client`, not `origin/main`. No commit containing secrets. No generated `.next`, temporary scratch or test artifacts are committed. **No force-push.**
+- Authenticated GitHub account `drizzlysean` has created personal `fork`; authenticated `kayslameck5/zimflix` `origin` is pull-only. `origin/main` was not changed and no production main was merged.
 
-No commit containing secrets. No generated `.next`, temporary scratch or test artifacts should be committed. **No force-push.**
-
-### Remote push
-**Blocked.** Authenticated GitHub account has pull-only access to `kayslameck5/zimflix`; write permission is required. No remote branch was pushed and no production main was changed.
-
-### Vercel
-**Not deployed.** No valid Vercel authentication; no existing production alias inspected; no project created; no production/preview deployment attempted; no production environment changed. Local production build only. No irreversible deployment approval obtained or needed.
+### Vercel preview
+- Existing `zimflix` project in `zimflix` scope; no project created; no production environment changed.
+- Application commit `bfb6c18` preview `dpl_4bZN4CofQCQMYVGwnPeer9eHTBC6`, `https://zimflix-h82b3hx1i-zimflix.vercel.app`, inspector `https://vercel.com/zimflix/zimflix/4bZN4CofQCQMYVGwnPeer9eHTBC6`, **Ready**.
+- Vercel remote `npm run build`, Next.js lint, typecheck, **47 routes**, and middleware build passed.
+- **Runtime blocked:** `MIDDLEWARE_INVOCATION_FAILED` on `/`, `/platform`, `/study`, `/creators`, `/about`, `/faq`, `/updates`, `/login`, `/admin`; rendered `Zimflix` checks fail. Logs show `Cannot use import statement outside a module`, plus Node ESM-format hints, from `/var/task/middleware.js`; `Internal Server Error` itself was not shown in body. Failed experiments were reverted. No known-broken build was promoted to production.
+- **No production deployment.** No explicit production approval; no `vercel deploy --prod`. See `docs/DEPLOYMENT_REPORT.md` for checks, failed diagnostics, evidence, and blockers.
 
 ### Current blockers
-1. GitHub push permission.
-2. Vercel authentication + review of existing `zimflix` project/environments.
+1. **Generated Vercel middleware runtime packaging** + verified middleware session refresh/route protection/security headers + rendered + protected + production-forbidden runtime checks; local dependencies + local checks + connected QA.
+2. GitHub `origin` push permission + `origin/main` PR/merge; complete original HyperAgent handoff ZIP unavailable.
 3. Supabase project restoration + schema/data/RLS inspection + secrets.
 4. Additive migration review/staging/application approval.
 5. Verified email + contact delivery + secrets + domain.
 6. Admin + creator roles and audit/abuse operations.
 7. Licensed catalogue + content + rights + CDN + processed media + accessibility/captioning.
 8. Study curriculum + rights + subject review + native language review.
-9. Security/legal/accessibility/privacy review and staging QA.
+9. Security/legal/accessibility/privacy review and staging QA + production approval.
 10. Any checkout/seller/payment requirement requires separate scope, licensed provider, legal terms, fraud protection and approval.
+
+### Original baseline (superseded)
+At original repo checkpoint `d960bbd`, `e69140c`, `28404b2`, and before authentication/Vercel checks in this task, pushes to `origin` were blocked, Vercel was not verified/authenticated, no production/preview deployment had been attempted, and no production environment had been inspected. Those statements no longer describe current preview status; the current status above controls.
 
 ---
 
