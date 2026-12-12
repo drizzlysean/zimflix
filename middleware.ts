@@ -1,5 +1,5 @@
 import { NextResponse, type NextRequest } from 'next/server.js';
-import { updateSession } from '@/lib/supabase/middleware.js';
+import { createServerClient } from '@supabase/ssr';
 
 const APP_PREFIXES = [
   '/home',
@@ -29,6 +29,49 @@ const AUTH_PREFIXES = [
 
 function matches(pathname: string, prefixes: string[]) {
   return prefixes.some((prefix) => pathname === prefix || pathname.startsWith(`${prefix}/`));
+}
+
+async function updateSession(request: NextRequest): Promise<{
+  response: NextResponse;
+  user: boolean;
+  configured: boolean;
+}> {
+  let response = NextResponse.next({ request });
+  const rawUrl = process.env.NEXT_PUBLIC_SUPABASE_URL?.trim();
+  const rawKey = process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY?.trim();
+  const supabaseConfig =
+    rawUrl && rawKey && rawUrl.startsWith('https://') && rawUrl.includes('.supabase.co')
+      ? { url: rawUrl, key: rawKey }
+      : null;
+
+  if (!supabaseConfig) return { response, user: false, configured: false };
+
+  const client = createServerClient(supabaseConfig.url, supabaseConfig.key, {
+    cookies: {
+      getAll() {
+        return request.cookies.getAll();
+      },
+      setAll(cookiesToSet) {
+        cookiesToSet.forEach(({ name, value }) => request.cookies.set(name, value));
+        response = NextResponse.next({ request });
+        cookiesToSet.forEach(({ name, value, options }) =>
+          response.cookies.set(name, value, options),
+        );
+      },
+    },
+  });
+
+  try {
+    const result = await Promise.race([
+      client.auth.getUser(),
+      new Promise<never>((_, reject) =>
+        setTimeout(() => reject(new Error('Auth service timed out')), 5000),
+      ),
+    ]);
+    return { response, user: Boolean(result.data.user), configured: true };
+  } catch {
+    return { response, user: false, configured: true };
+  }
 }
 
 /**
