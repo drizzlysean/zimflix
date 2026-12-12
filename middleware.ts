@@ -1,4 +1,4 @@
-import { NextResponse, type NextRequest } from 'next/server';
+import { NextResponse, type NextRequest } from 'next/server.js';
 import { updateSession } from '@/lib/supabase/middleware';
 
 const APP_PREFIXES = [
