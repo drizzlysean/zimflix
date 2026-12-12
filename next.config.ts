@@ -1,17 +1,1 @@
-import type { NextConfig } from 'next';
-
-const nextConfig: NextConfig = {
-  poweredByHeader: false,
-  images: { unoptimized: true },
-  webpack(config) {
-    config.resolve ??= {};
-    config.resolve.extensionAlias = {
-      ...(config.resolve.extensionAlias ?? {}),
-      '.js': ['.ts', '.tsx', '.js'],
-      '.jsx': ['.tsx', '.jsx'],
-    };
-    return config;
-  },
-};
-
-export default nextConfig;
+import type {NextConfig} from 'next';const nextConfig:NextConfig={poweredByHeader:false,images:{unoptimized:true}};export default nextConfig;
