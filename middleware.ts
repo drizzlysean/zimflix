@@ -80,8 +80,6 @@ async function updateSession(request: NextRequest): Promise<{
  * simulated and creator/admin/settings actions remain unavailable. As soon as
  * Supabase is configured, every application route requires a real session.
  */
-export const runtime = 'nodejs';
-
 export async function middleware(request: NextRequest) {
   const { response, user, configured } = await updateSession(request);
   const { pathname, search } = request.nextUrl;
@@ -128,6 +126,7 @@ export async function middleware(request: NextRequest) {
 }
 
 export const config = {
+  runtime: 'nodejs',
   matcher: [
     '/((?!_next/static|_next/image|favicon.ico|brand/|.*\\.(?:svg|png|jpg|jpeg|gif|webp|avif|ico|css|js|map|txt|xml|woff2?)$).*)',
   ],
