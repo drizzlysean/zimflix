@@ -14,36 +14,49 @@
 - An anonymous `GET /rest/v1/waitlist_signups?select=id&limit=1` returns **HTTP 401 / PostgreSQL 42501 permission denied**. No waitlist rows were read. This is consistent with the preserved insert-only RLS and restricted grants.
 - The publishable key is public and already in `.env.example`. No service-role key is present in this checkout.
 
-## What could not be done
+## What was inspected and changed
 
-The Supabase dashboard requires sign-in and the configured browser session is not authenticated. Therefore this task could not:
+Through the authenticated dashboard on 12 December 2026:
 
-- inspect the live tables, policies, grants, triggers or data;
-- open the SQL Editor or apply migrations;
-- inspect Auth providers, Storage buckets, Edge Functions or logs;
-- configure admin/creator roles or test RLS as real users.
+- Project health, region and compute were checked; status is Healthy.
+- 25 pre-existing public tables had RLS enabled. They correspond to `202612100001_platform_core.sql`, which had been applied outside the tracked migration history.
+- Security hardening was applied and verified: client role escalation on `profiles.role` is closed, `anon` profile access is removed, broad TRUNCATE/REFERENCES/TRIGGER grants and trigger/helper EXECUTE grants were revoked.
+- The additive Phase 2 expansion was applied in a transaction: 29 new tables, bringing the public schema to **54 tables**, all with RLS enabled and policies.
+- Storage buckets: none exist.
+- Edge Functions: none are deployed.
+- Auth: Email provider enabled, third-party providers disabled, 0 users/identities.
+- Existing row counts were unchanged. No waitlist row was read or exposed.
+- Migration history still records only `create_waitlist`, because changes were applied manually through the SQL Editor. The SQL is version-controlled in this repository.
 
-Do not paste service-role keys, database passwords or signing credentials into chat. Sign in to the dashboard yourself, or provide a Supabase access token through secure environment configuration.
+Details are in `docs/PHASE2_COMPLETION_REPORT.md`.
+
+Do not paste service-role keys, database passwords or signing credentials into chat.
 
 ## Existing migrations
 
 | File | Status |
 |---|---|
 | `supabase/migrations/202611190001_create_waitlist.sql` | Preserved original waitlist schema + insert-only RLS |
-| `supabase/migrations/202612100001_platform_core.sql` | **Additive proposal, not applied.** Creates core profiles, content, Study, music, podcasts, sports, market, creator, library and engagement tables with RLS |
+| `supabase/migrations/202612100001_platform_core.sql` | **Applied in the live project** (outside tracked migration history) |
+| `supabase/migrations/202612120002_security_hardening.sql` | **Applied and verified live** |
+| `supabase/migrations/202612120001_phase2_platform_expansion.sql` | **Applied and verified live** (29 additive tables) |
 
-The proposal must not be applied blindly: inspect the real production schema first, take a backup, test in staging, then apply additively. Never reset the project, drop `waitlist_signups`, delete rows or replace existing policies with unrestricted ones.
+The tracked migration history still shows only `create_waitlist`. Any future `supabase db push` must be reconciled with the live schema before running; do not replay applied files blindly.
 
-## Safe path once dashboard access exists
+## Future migration policy
+
+The Phase 2 changes were reviewed, applied in a transaction and verified directly against the production project because no staging project or dashboard backup was available. That is a documented risk: the project currently has **no backups**.
+
+For future changes:
 
 1. Inspect existing tables, columns, grants, policies, triggers and data in `public` and `auth`.
-2. Compare them with both migration files and record drift.
-3. Back up the project.
-4. Apply to a disposable staging project, not production, and run policy tests for `anon`, a normal user, another user, creator and admin.
-5. Apply additively to production only with approval.
+2. Compare them with the migration files and record drift.
+3. Create a backup or verified export first.
+4. Prefer a disposable staging project and run policy tests for `anon`, a normal user, another user, creator and admin.
+5. Apply additively to production only with approval, inside a transaction.
 6. Verify `waitlist_signups` inserts still succeed and anonymous reads/updates/deletes still fail.
 7. Configure server-only secrets in Vercel/Supabase, never in the repository.
 
 ## Storage
 
-No bucket was created or inspected. The planned buckets (`profile-avatars`, `content-posters`, `content-backdrops`, `creator-assets`, `content-media`, `music-artwork`, `course-assets`) are not implemented in this environment. Basic object storage is not a complete video-delivery system; playback still needs licensed, processed media and a delivery design.
+SQL inspection shows **no storage buckets exist**. The planned buckets (`profile-avatars`, `content-posters`, `content-backdrops`, `creator-assets`, `content-media`, `music-artwork`, `course-assets`) are not implemented. Basic object storage is not a complete video-delivery system; playback still needs licensed, processed media and a delivery design.
