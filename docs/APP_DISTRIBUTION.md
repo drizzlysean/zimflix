@@ -71,20 +71,27 @@ Responses are cached for 300 seconds (`revalidate` / `s-maxage`), limiting GitHu
 - `/` renders “Try our app” and both continuous carousels.
 - Vercel remote lint, typecheck and production build (48 routes) pass.
 
-## Not implemented / blocked
+## Mobile pipeline status (14 December 2026)
 
-The following require the actual mobile application, which lives in the separate `drizzlysean/zimflix-mobile` repository (it was **empty** when inspected on 12 December 2026; nothing was merged into the website repository):
+The mobile application lives in the separate public `drizzlysean/zimflix-mobile` repository (Expo SDK 58 / React Native 0.88; EAS project `224dda87-a144-4c12-9060-daaa7f722cff`). Its history was not merged into the website repository.
 
-- Expo/React Native audit and Supabase mobile integration.
-- Android release build (Gradle or EAS).
-- Persistent signing identity and APK signature verification.
-- `.github/workflows/android-release.yml`, versionCode incrementing, GitHub Release publication and APK verification.
-- Real APK installation and update-over-install testing.
-- QR code generation.
+Implemented there:
+
+- EAS profiles `development`, `preview`, `production` (AAB) and `production-apk` (signed APK).
+- `.github/workflows/android-release.yml` triggered by qualifying pushes to `main` or manual dispatch.
+- EAS remote versionCode assignment, monotonicity enforcement, APK download as `zimflix-android.apk`, signature/package/version verification with Android build tools, SHA-256, and `zimflix-android-release.json` publication in a GitHub Release.
+- A job guard on the repository variable `ANDROID_RELEASE_ENABLED`; the latest run is correctly **skipped**.
+
+Not yet done:
+
+- `EXPO_TOKEN` is not configured, so no release workflow has run successfully.
+- No APK has been published to GitHub Releases. The website correctly reports unavailable.
+- The EAS signing identity is managed in Expo cloud; it was not independently inspected here, and update-over-install has not been re-tested for the new release.
+- QR code generation is not implemented; desktop offers a direct link and copy-link action.
 
 Required from the project owner:
 
-1. Push the Expo/React Native source into `drizzlysean/zimflix-mobile` (the repository is currently empty).
-2. Signing is approved; provide secure Expo/EAS access (for example an `EXPO_TOKEN` in GitHub Actions) or confirm where existing EAS credentials are managed.
-3. Confirmed: public releases repository `drizzlysean/zimflix-mobile`.
-4. Supabase dashboard access is available; the shared backend is `vqsulwwcrirxbymdhdul`.
+1. Add `EXPO_TOKEN` as a `drizzlysean/zimflix-mobile` repository secret.
+2. Set the repository variable `ANDROID_RELEASE_ENABLED=true` when ready.
+3. Sign in to Supabase in the browser if you want dashboard-based QA user creation; otherwise the server-only service-role key is already in Vercel Production.
+4. The shared backend is `vqsulwwcrirxbymdhdul`.

@@ -30,6 +30,13 @@ Through the authenticated dashboard on 12 December 2026:
 
 Details are in `docs/PHASE2_COMPLETION_REPORT.md`.
 
+## Vercel environment (14 December 2026)
+
+- **Production:** `NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY` (Config) and `SUPABASE_SERVICE_ROLE_KEY` (Secret).
+- **Preview:** `NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY`.
+- No secret values are recorded here. The service-role key was stored by the project owner and never printed.
+- Auth routing was verified in production (`/home` and `/admin` redirect to `/login`); a successful credential exchange was not tested because no confirmed test user exists.
+
 Do not paste service-role keys, database passwords or signing credentials into chat.
 
 ## Existing migrations
