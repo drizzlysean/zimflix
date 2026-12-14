@@ -118,4 +118,3 @@ Storage buckets: **none** exist. Edge Functions: **none** are deployed (the hand
 1. `EXPO_TOKEN` in the mobile repository secrets, then set `ANDROID_RELEASE_ENABLED=true` and run the workflow.
 2. A Supabase dashboard sign-in (in Edge or the in-app browser) if you want me to create/confirm/delete a QA user, or the service-role key added to `.env.local` for local admin tests.
 3. A real APK release before `/download/android` can redirect or `/api/app-version` can report a version.
-
