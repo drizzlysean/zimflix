@@ -107,14 +107,15 @@ Storage buckets: **none** exist. Edge Functions: **none** are deployed (the hand
 
 - **Website production deployment:** `dpl_DuXWDQyipk15M1Ad31T8TtBuBbSm`, https://zimflix-self.vercel.app (target production, Ready). Branch HEAD at deploy time `ab66e52`; application source `76e8422`. The existing alias https://zimflix-zimflix.vercel.app resolves to the same project.
 - **Supabase environment configured:** `NEXT_PUBLIC_SUPABASE_URL` and `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY` now exist in Vercel Production and Preview; `SUPABASE_SERVICE_ROLE_KEY` exists in Production only (stored as a Vercel Secret, never printed).
-- **Production routing verified with the backend configured:** `/` HTTP 200 with Zimflix; `/login` HTTP 200; `/home` and `/admin` return 307 to `/login?next=...`; `/download` HTTP 200; `/download/android` HTTP 503 (no APK); `/api/app-version` returns `available:false, status:not-published`.
-- **Mobile repository:** `drizzlysean/zimflix-mobile` is now populated (Expo SDK 58 / React Native 0.88, EAS project `224dda87-a144-4c12-9060-daaa7f722cff`). The release workflow was updated (`d1d1719`): production APK profile, `zimflix-android-release.json` manifest, APK package/version/signature verification, and a guard that skips until `ANDROID_RELEASE_ENABLED` is true. The latest run is skipped; `EXPO_TOKEN` is not configured.
-- **No Android release exists yet.** No APK was built or published in this phase. The website correctly reports unavailable.
-- **QA data cleanup:** the temporary waitlist row `qa+zimflix@example.com` was deleted from Supabase.
-- **Sign-in end-to-end test not completed:** no confirmed test user exists and the Supabase dashboard session expired; I did not submit autofilled credentials. The login page and route protection are verified, but a successful credential exchange is not.
+- **Production routing verified with the backend configured:** `/` HTTP 200 with Zimflix; `/login` HTTP 200; `/home` and `/admin` return 307 to `/login?next=...`; `/download` HTTP 200. After the Android releases were published, `/download/android` returns 302 to the latest APK and `/api/app-version` reports the latest release.
+- **Mobile repository:** `drizzlysean/zimflix-mobile` is populated (Expo SDK 58 / React Native 0.88, EAS project `224dda87-a144-4c12-9060-daaa7f722cff`). `EXPO_TOKEN` is configured and `ANDROID_RELEASE_ENABLED=true`.
+- **Android releases published:** `android-v0.1.0-1`, `android-v0.1.0-2` and `android-v0.1.0-3` each contain `zimflix-android.apk` plus `zimflix-android-release.json`. Run `49623174811` completed successfully in 26m25s, including APK package/version/signature verification and GitHub Release publication. Release 3 is versionCode 3 and uses the same signer certificate as release 2.
+- **Website distribution verified:** `/download/android` returns 302 to the latest GitHub APK asset (`application/vnd.android.package-archive`, 107,696,692 bytes); device detection was tested in Edge for Android, iPhone and desktop; the iPhone view shows the iOS coming-soon message and no APK link.
+- **QA data cleanup:** the temporary waitlist row and the temporary Supabase QA user `qa+zimflix@example.com` were deleted; verified `auth=0` and `profiles=0`.
+- **Sign-in end-to-end verified:** the QA user signed in successfully on production and reached `/home`; `/admin` correctly denied the viewer. The user and session data were then removed.
 
 ### Still needed
 
-1. `EXPO_TOKEN` in the mobile repository secrets, then set `ANDROID_RELEASE_ENABLED=true` and run the workflow.
-2. A Supabase dashboard sign-in (in Edge or the in-app browser) if you want me to create/confirm/delete a QA user, or the service-role key added to `.env.local` for local admin tests.
-3. A real APK release before `/download/android` can redirect or `/api/app-version` can report a version.
+1. Install the release APK over the previous signed build on a real Android device and confirm the OS accepts the update.
+2. Optionally add a QR code for desktop downloads (no QR dependency is installed).
+3. iOS distribution remains unavailable; the website shows the iOS coming-soon experience.

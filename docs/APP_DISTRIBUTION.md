@@ -71,27 +71,27 @@ Responses are cached for 300 seconds (`revalidate` / `s-maxage`), limiting GitHu
 - `/` renders “Try our app” and both continuous carousels.
 - Vercel remote lint, typecheck and production build (48 routes) pass.
 
-## Mobile pipeline status (14 December 2026)
+## Mobile pipeline status (15 December 2026)
 
 The mobile application lives in the separate public `drizzlysean/zimflix-mobile` repository (Expo SDK 58 / React Native 0.88; EAS project `224dda87-a144-4c12-9060-daaa7f722cff`). Its history was not merged into the website repository.
 
-Implemented there:
+Implemented and verified there:
 
 - EAS profiles `development`, `preview`, `production` (AAB) and `production-apk` (signed APK).
 - `.github/workflows/android-release.yml` triggered by qualifying pushes to `main` or manual dispatch.
-- EAS remote versionCode assignment, monotonicity enforcement, APK download as `zimflix-android.apk`, signature/package/version verification with Android build tools, SHA-256, and `zimflix-android-release.json` publication in a GitHub Release.
-- A job guard on the repository variable `ANDROID_RELEASE_ENABLED`; the latest run is correctly **skipped**.
+- EAS versionCode handling, monotonicity enforcement, APK download as `zimflix-android.apk`, signature/package/version verification with Android build tools, SHA-256, and `zimflix-android-release.json` publication.
+- `EXPO_TOKEN` is configured and `ANDROID_RELEASE_ENABLED=true`.
+- Published releases: `android-v0.1.0-1`, `android-v0.1.0-2`, `android-v0.1.0-3`. Run `49623174811` completed in 26m25s and published release 3.
 
-Not yet done:
+The website resolves the latest stable release:
 
-- `EXPO_TOKEN` is not configured, so no release workflow has run successfully.
-- No APK has been published to GitHub Releases. The website correctly reports unavailable.
-- The EAS signing identity is managed in Expo cloud; it was not independently inspected here, and update-over-install has not been re-tested for the new release.
-- QR code generation is not implemented; desktop offers a direct link and copy-link action.
+- `/download/android` → 302 to the latest APK asset
+- `/api/app-version` → current version, versionCode, checksum, size and release notes
+- `/download` → verified Android, iOS and desktop experiences
 
-Required from the project owner:
+Still pending:
 
-1. Add `EXPO_TOKEN` as a `drizzlysean/zimflix-mobile` repository secret.
-2. Set the repository variable `ANDROID_RELEASE_ENABLED=true` when ready.
-3. Sign in to Supabase in the browser if you want dashboard-based QA user creation; otherwise the server-only service-role key is already in Vercel Production.
-4. The shared backend is `vqsulwwcrirxbymdhdul`.
+- Installing a new release over the previous signed build on a physical Android device (the manifests show the same signer certificate, but the OS update has not been exercised in this environment).
+- QR code generation (no QR dependency is installed); desktop offers a direct link and copy action.
+
+No further release-pipeline configuration is required from the project owner. The shared backend is `vqsulwwcrirxbymdhdul`.
