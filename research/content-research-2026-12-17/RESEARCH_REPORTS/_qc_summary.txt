@@ -1,0 +1,35 @@
+﻿ZIMFLIX RESEARCH QC SUMMARY - 2026-12-17
+content_records=290
+personalities=59
+channels=70
+--- content by category ---
+Music=113
+Films=108
+Series=29
+Comedy & Digital=21
+Podcasts=19
+--- content by type ---
+music_video=113
+film=108
+series_episode=29
+comedy_video=21
+podcast_episode=19
+--- verification ---
+MEDIUM=159
+HIGH=131
+--- duplication checks ---
+duplicate_content_ids=0
+duplicate_youtube_ids=0
+records_with_youtube_id=186
+records_without_access_url=104
+--- media assets ---
+assets_total=284
+type video_thumbnail=186
+type channel_avatar=49
+type channel_banner=40
+type profile_photo=4
+type image_retry=3
+type film_poster=2
+status downloaded=278
+status failed=6
+assets_with_confirmed_commercial_use=0

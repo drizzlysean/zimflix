@@ -6,6 +6,7 @@ import { usePathname } from 'next/navigation';
 import {
   ChevronDown,
   Globe2,
+  GraduationCap,
   Menu,
   Monitor,
   Moon,
@@ -142,6 +143,13 @@ export function MarketingHeader() {
 
   const isActive = (href: string) => pathname === href || pathname.startsWith(`${href}/`);
 
+  const mobileNav: Array<{ href: string; label: string; highlight?: boolean }> = [
+    { href: '/', label: 'Home' },
+    ...marketingNav,
+    { href: '/study', label: 'Study Mode', highlight: true },
+    { href: '/help', label: 'Help centre' },
+  ];
+
   return (
     <header className="site-header">
       <div className="container-wide site-header-inner">
@@ -192,15 +200,18 @@ export function MarketingHeader() {
         <div className="mobile-sheet" id={menuId}>
           <div className="mobile-sheet-inner">
             <nav className="mobile-nav-list" aria-label="Mobile primary">
-              {[{ href: '/', label: 'Home' }, ...marketingNav].map((item, index) => (
-                <Link key={item.href} href={item.href} aria-current={isActive(item.href) ? 'page' : undefined}>
+              {mobileNav.map((item, index) => (
+                <Link
+                  key={item.href}
+                  href={item.href}
+                  className={item.highlight ? 'mobile-nav-study' : undefined}
+                  aria-current={isActive(item.href) ? 'page' : undefined}
+                >
+                  {item.highlight ? <GraduationCap size={15} aria-hidden="true" /> : null}
                   {item.label}
                   <span>{String(index + 1).padStart(2, '0')}</span>
                 </Link>
               ))}
-              <Link href="/help">
-                Help centre <span>{String(marketingNav.length + 2).padStart(2, '0')}</span>
-              </Link>
             </nav>
             <div className="mobile-sheet-actions">
               <AppDownloadCta className="btn btn-secondary btn-lg btn-block" />

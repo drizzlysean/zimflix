@@ -1051,6 +1051,25 @@ ol {
   letter-spacing: 0.12em;
 }
 
+.mobile-nav-list a.mobile-nav-study {
+  justify-content: flex-start;
+  gap: 9px;
+  margin-top: 8px;
+  padding-inline: 12px;
+  border: 1px solid rgba(117, 240, 68, 0.28);
+  border-radius: 12px;
+  background: rgba(117, 240, 68, 0.08);
+}
+
+.mobile-nav-list a.mobile-nav-study svg {
+  flex: none;
+  color: var(--emerald);
+}
+
+.mobile-nav-list a.mobile-nav-study span {
+  margin-left: auto;
+}
+
 .mobile-sheet-actions {
   display: grid;
   gap: 10px;
@@ -1610,8 +1629,8 @@ ol {
 
 .destination-visual {
   position: relative;
-  min-height: 116px;
-  padding: 16px;
+  min-height: 128px;
+  padding: 18px;
   overflow: hidden;
   background:
     radial-gradient(ellipse at 82% 18%, color-mix(in srgb, var(--tile) 30%, transparent), transparent 52%),
@@ -1628,6 +1647,89 @@ ol {
   right: -48px;
   bottom: -75px;
   box-shadow: 0 0 0 24px color-mix(in srgb, var(--tile) 5%, transparent);
+}
+
+/* Original abstract patterns per destination. No third-party artwork is used. */
+.destination-visual::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  opacity: 0.7;
+  pointer-events: none;
+}
+
+.destination-icon,
+.destination-number {
+  position: relative;
+  z-index: 1;
+}
+
+.destination-eyebrow {
+  position: absolute;
+  left: 18px;
+  bottom: 14px;
+  z-index: 2;
+  padding: 4px 8px;
+  border: 1px solid color-mix(in srgb, var(--tile) 38%, transparent);
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--surface) 55%, transparent);
+  color: color-mix(in srgb, var(--tile) 72%, var(--ink));
+  font-family: var(--font-mono);
+  font-size: 8px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  backdrop-filter: blur(6px);
+}
+
+.destination-card:hover .destination-eyebrow {
+  border-color: color-mix(in srgb, var(--tile) 65%, transparent);
+}
+
+.dest-id-play .destination-visual::before {
+  background-image:
+    repeating-linear-gradient(90deg, rgba(255, 255, 255, 0.16) 0 2px, transparent 2px 20px),
+    repeating-linear-gradient(0deg, rgba(255, 255, 255, 0.08) 0 2px, transparent 2px 20px);
+  mask-image: linear-gradient(120deg, #000 0 45%, transparent 82%);
+}
+
+.dest-id-shorts .destination-visual::before {
+  background-image:
+    linear-gradient(90deg, transparent 0 64%, rgba(255, 255, 255, 0.16) 64% 65%, transparent 65%),
+    repeating-linear-gradient(0deg, rgba(255, 255, 255, 0.1) 0 1px, transparent 1px 12px);
+  mask-image: linear-gradient(90deg, transparent 0 38%, #000 62%);
+}
+
+.dest-id-study .destination-visual::before {
+  background-image:
+    repeating-linear-gradient(0deg, rgba(255, 255, 255, 0.14) 0 1px, transparent 1px 22px),
+    repeating-linear-gradient(90deg, rgba(255, 255, 255, 0.1) 0 1px, transparent 1px 22px);
+  mask-image: linear-gradient(135deg, #000, transparent 78%);
+}
+
+.dest-id-music .destination-visual::before {
+  background-image: repeating-linear-gradient(90deg, rgba(255, 255, 255, 0.18) 0 5px, transparent 5px 13px);
+  mask-image: linear-gradient(to top, #000 0 35%, transparent 85%);
+}
+
+.dest-id-voices .destination-visual::before {
+  background-image:
+    radial-gradient(circle at 78% 45%, transparent 0 18px, rgba(255, 255, 255, 0.16) 18px 19px, transparent 19px 34px, rgba(255, 255, 255, 0.12) 34px 35px, transparent 35px 52px, rgba(255, 255, 255, 0.08) 52px 53px, transparent 53px);
+}
+
+.dest-id-sports .destination-visual::before {
+  background-image:
+    linear-gradient(90deg, transparent 49.6%, rgba(255, 255, 255, 0.16) 49.6% 50.4%, transparent 50.4%),
+    radial-gradient(circle at 50% 50%, transparent 0 36px, rgba(255, 255, 255, 0.16) 36px 37px, transparent 37px),
+    repeating-linear-gradient(0deg, rgba(255, 255, 255, 0.06) 0 1px, transparent 1px 26px);
+  mask-image: linear-gradient(90deg, transparent, #000 25%, #000 75%, transparent);
+}
+
+.dest-id-market .destination-visual::before {
+  background-image:
+    repeating-linear-gradient(-45deg, rgba(255, 255, 255, 0.14) 0 2px, transparent 2px 14px),
+    radial-gradient(circle at 20% 80%, rgba(255, 255, 255, 0.12), transparent 40%);
+  mask-image: linear-gradient(135deg, #000, transparent 80%);
 }
 
 .destination-icon {
@@ -2422,6 +2524,24 @@ ol {
 .footer-language strong {
   color: var(--lime);
   font-weight: 500;
+}
+
+.footer-legal-note {
+  max-width: 92ch;
+  margin-top: 18px;
+  color: #7f9a87;
+  font-size: 10px;
+  line-height: 1.7;
+}
+
+.footer-legal-note a {
+  color: #c1d7c5;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.footer-legal-note a:hover {
+  color: var(--lime);
 }
 
 /* Marketing page helpers */

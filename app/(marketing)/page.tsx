@@ -252,13 +252,14 @@ export default function HomePage() {
                 <Link
                   key={destination.id}
                   href={destination.publicHref}
-                  className={`destination-card ${destinationTones[destination.accent] ?? 'dest-emerald'}`}
+                  className={`destination-card ${destinationTones[destination.accent] ?? 'dest-emerald'} dest-id-${destination.id}`}
                 >
                   <div className="destination-visual">
                     <span className="destination-icon">
                       <Icon size={19} />
                     </span>
                     <span className="destination-number">{String(index + 1).padStart(2, '0')}</span>
+                    <span className="destination-eyebrow">{destination.eyebrow}</span>
                   </div>
                   <div className="destination-info">
                     <div>

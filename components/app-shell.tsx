@@ -38,7 +38,6 @@ const primaryNav = [
 ];
 
 const exploreNav = [
-  { href: '/study', label: 'Study', icon: GraduationCap },
   { href: '/music', label: 'Music', icon: Headphones },
   { href: '/podcasts', label: 'Voices', icon: Mic2 },
   { href: '/sports', label: 'Sports', icon: Trophy },
@@ -104,6 +103,20 @@ export function AppSidebar({ viewer, unreadCount }: { viewer: ShellViewer; unrea
               </Link>
             );
           })}
+        </div>
+
+        <div className="app-nav-group app-nav-group-study">
+          <span className="app-nav-label">Learning</span>
+          <Link
+            href="/study"
+            className={`app-nav-study ${active('/study') ? 'is-active' : ''}`}
+          >
+            <GraduationCap size={19} aria-hidden="true" />
+            <span>
+              <b>Study Mode</b>
+              <small>ZIMSEC &amp; Cambridge</small>
+            </span>
+          </Link>
         </div>
 
         <div className="app-nav-group">
@@ -225,6 +238,9 @@ export function AppTopbar({ viewer }: { viewer: ShellViewer }) {
             </Link>
             <Link role="menuitem" className="menu-option" href="/settings/preferences">
               <Settings size={15} /> Preferences
+            </Link>
+            <Link role="menuitem" className="menu-option" href="/study">
+              <GraduationCap size={15} /> Study Mode
             </Link>
             <Link role="menuitem" className="menu-option" href="/creator">
               <Clapperboard size={15} /> Creator studio

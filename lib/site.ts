@@ -202,7 +202,6 @@ export const spaceNav = [
 export const marketingNav = [
   { href: '/discover', label: 'Discover' },
   { href: '/platform', label: 'Platform' },
-  { href: '/study', label: 'Study' },
   { href: '/creators', label: 'Creators' },
   { href: '/about', label: 'About' },
 ] as const;

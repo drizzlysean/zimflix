@@ -111,6 +111,49 @@
   box-shadow: inset 2px 0 0 var(--lime);
 }
 
+.app-nav-study {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 11px 10px;
+  border: 1px solid rgba(117, 240, 68, 0.22);
+  border-radius: 12px;
+  background: linear-gradient(135deg, rgba(117, 240, 68, 0.12), rgba(7, 132, 62, 0.08));
+  color: var(--sidebar-ink);
+}
+
+.app-nav-study:hover {
+  border-color: rgba(117, 240, 68, 0.4);
+  background: linear-gradient(135deg, rgba(117, 240, 68, 0.18), rgba(7, 132, 62, 0.12));
+}
+
+.app-nav-study.is-active {
+  border-color: var(--lime);
+  box-shadow: inset 2px 0 0 var(--lime);
+}
+
+.app-nav-study svg {
+  flex: none;
+  color: var(--lime);
+}
+
+.app-nav-study span {
+  display: grid;
+  gap: 1px;
+  min-width: 0;
+}
+
+.app-nav-study b {
+  font-family: var(--font-display);
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.app-nav-study small {
+  color: var(--sidebar-muted);
+  font-size: 9px;
+}
+
 .app-nav-count {
   margin-left: auto;
   min-width: 20px;

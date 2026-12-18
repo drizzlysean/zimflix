@@ -1,0 +1,25 @@
+{
+  "canonicalStatuses": [
+    "not_licensed_embed_candidate_only",
+    "no_permission_confirmed_third_party",
+    "unknown_no_permission_confirmed",
+    "licensed_by_platform_not_by_zimflix",
+    "licensed",
+    "authorised-embed",
+    "public-domain-verified",
+    "pending-clearance",
+    "rejected"
+  ],
+  "sourceMapping": {
+    "not_licensed_embed_candidate_only": "not_licensed_embed_candidate_only",
+    "unknown_no_permission_confirmed": "unknown_no_permission_confirmed",
+    "no_permission_confirmed_third_party": "no_permission_confirmed_third_party",
+    "licensed_by_platform_not_by_zimflix": "licensed_by_platform_not_by_zimflix",
+    "research_only_verify_licence": "pending-clearance",
+    "research_only_copyright_poster": "pending-clearance"
+  },
+  "fallback": "unknown_no_permission_confirmed",
+  "embedAllowedStatuses": ["licensed", "authorised-embed", "public-domain-verified"],
+  "artworkAllowedStatuses": ["licensed", "authorised-embed", "public-domain-verified"],
+  "notes": "Never upgrade a source value automatically. A status may only move to licensed, authorised-embed or public-domain-verified through a documented manual rights review with evidence."
+}
