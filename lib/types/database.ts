@@ -345,6 +345,76 @@ export interface WaitlistSignup {
   created_at: string;
 }
 
+export type WorkspaceKind = 'entertainment' | 'study' | 'teaching' | 'creator' | 'admin';
+export type WorkspaceRole = 'member' | 'creator' | 'teacher' | 'moderator' | 'admin';
+
+export interface Workspace {
+  id: string;
+  slug: string;
+  name: string;
+  kind: WorkspaceKind;
+  description: string | null;
+  is_active: boolean;
+  created_at: string;
+}
+
+export interface WorkspaceMembershipRow {
+  id: string;
+  workspace_id: string;
+  user_id: string;
+  role: WorkspaceRole;
+  status: 'pending' | 'active' | 'suspended' | 'revoked';
+  granted_by: string | null;
+  granted_at: string | null;
+  created_at: string;
+}
+
+export interface Organisation {
+  id: string;
+  slug: string;
+  name: string;
+  kind: 'school' | 'college' | 'polytechnic' | 'university' | 'training_provider' | 'company' | 'media' | 'other';
+  country: string;
+  website_url: string | null;
+  is_verified: boolean;
+  created_at: string;
+}
+
+export interface OrganisationMembershipRow {
+  id: string;
+  organisation_id: string;
+  user_id: string;
+  role: 'member' | 'teacher' | 'admin' | 'owner';
+  status: 'pending' | 'active' | 'suspended' | 'revoked';
+  verified_by: string | null;
+  verified_at: string | null;
+  created_at: string;
+}
+
+export interface StudentProfileRow {
+  user_id: string;
+  education_level: string | null;
+  curriculum: 'zimsec' | 'cambridge' | 'other' | null;
+  institution_id: string | null;
+  subjects: string[];
+  study_goals: string | null;
+  created_at: string;
+  updated_at: string;
+}
+
+export interface TeacherProfileRow {
+  user_id: string;
+  headline: string | null;
+  subjects: string[];
+  qualifications: string | null;
+  institution_id: string | null;
+  verification_status: 'pending' | 'verified' | 'rejected';
+  verified_by: string | null;
+  verified_at: string | null;
+  created_at: string;
+  updated_at: string;
+}
+
 export type TableResult<T> = {
   data: T;
   unavailable: boolean;
@@ -528,6 +598,44 @@ export type Database = {
         Insert: Pick<WaitlistSignup, 'email'> &
           Partial<Pick<WaitlistSignup, 'name' | 'interest'>>;
         Update: Partial<WaitlistSignup>;
+        Relationships: [];
+      };
+      workspaces: {
+        Row: Workspace;
+        Insert: Partial<Workspace> & Pick<Workspace, 'slug' | 'name' | 'kind'>;
+        Update: Partial<Workspace>;
+        Relationships: [];
+      };
+      workspace_memberships: {
+        Row: WorkspaceMembershipRow;
+        Insert: Partial<WorkspaceMembershipRow> &
+          Pick<WorkspaceMembershipRow, 'workspace_id' | 'user_id' | 'role'>;
+        Update: Partial<WorkspaceMembershipRow>;
+        Relationships: [];
+      };
+      organisations: {
+        Row: Organisation;
+        Insert: Partial<Organisation> & Pick<Organisation, 'slug' | 'name'>;
+        Update: Partial<Organisation>;
+        Relationships: [];
+      };
+      organisation_memberships: {
+        Row: OrganisationMembershipRow;
+        Insert: Partial<OrganisationMembershipRow> &
+          Pick<OrganisationMembershipRow, 'organisation_id' | 'user_id' | 'role'>;
+        Update: Partial<OrganisationMembershipRow>;
+        Relationships: [];
+      };
+      student_profiles: {
+        Row: StudentProfileRow;
+        Insert: Partial<StudentProfileRow> & Pick<StudentProfileRow, 'user_id'>;
+        Update: Partial<StudentProfileRow>;
+        Relationships: [];
+      };
+      teacher_profiles: {
+        Row: TeacherProfileRow;
+        Insert: Partial<TeacherProfileRow> & Pick<TeacherProfileRow, 'user_id'>;
+        Update: Partial<TeacherProfileRow>;
         Relationships: [];
       };
     };

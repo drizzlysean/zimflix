@@ -1,6 +1,7 @@
 import { redirect } from 'next/navigation';
 import { getViewer, viewerLabel } from '@/lib/auth/viewer';
 import { getUserLibraryCounts } from '@/lib/data/catalogue';
+import { getViewerWorkspaces } from '@/lib/data/workspaces';
 import {
   AppSidebar,
   AppTopbar,
@@ -16,6 +17,19 @@ export default async function AppLayout({ children }: { children: React.ReactNod
   }
 
   const counts = viewer.user ? await getUserLibraryCounts(viewer.user.id) : null;
+  const workspaceState = await getViewerWorkspaces();
+  const workspaceItems = workspaceState.memberships.flatMap((membership) =>
+    membership.workspaces
+      ? [
+          {
+            slug: membership.workspaces.slug,
+            name: membership.workspaces.name,
+            kind: membership.workspaces.kind,
+            role: membership.role,
+          },
+        ]
+      : [],
+  );
 
   const shellViewer: ShellViewer = {
     configured: viewer.configured,
@@ -30,7 +44,7 @@ export default async function AppLayout({ children }: { children: React.ReactNod
 
   return (
     <div className="app-shell">
-      <AppSidebar viewer={shellViewer} unreadCount={counts?.notifications ?? null} />
+      <AppSidebar viewer={shellViewer} unreadCount={counts?.notifications ?? null} workspaces={workspaceItems} />
       <div className="app-column">
         <AppTopbar viewer={shellViewer} />
         <main id="main" className="app-main">

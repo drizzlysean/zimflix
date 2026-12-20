@@ -28,6 +28,7 @@ import {
 } from 'lucide-react';
 import { BrandLockup, BrandMark } from '@/components/brand';
 import { LanguageMenu, ThemeMenu } from '@/components/site-chrome';
+import { WorkspaceSwitcher, type WorkspaceSwitchItem } from '@/components/workspace-switcher';
 import { signOutAction } from '@/lib/actions/auth';
 
 const primaryNav = [
@@ -66,7 +67,7 @@ function navClass(active: boolean) {
   return `app-nav-link ${active ? 'is-active' : ''}`;
 }
 
-export function AppSidebar({ viewer, unreadCount }: { viewer: ShellViewer; unreadCount: number | null }) {
+export function AppSidebar({ viewer, unreadCount, workspaces }: { viewer: ShellViewer; unreadCount: number | null; workspaces: WorkspaceSwitchItem[] }) {
   const pathname = usePathname();
   const active = (href: string) => pathname === href || pathname.startsWith(`${href}/`);
 
@@ -78,6 +79,8 @@ export function AppSidebar({ viewer, unreadCount }: { viewer: ShellViewer; unrea
         </Link>
         <span className="app-sidebar-edition">Zimbabwean platform</span>
       </div>
+
+      <WorkspaceSwitcher workspaces={workspaces} />
 
       <nav className="app-sidebar-nav" aria-label="Application">
         <div className="app-nav-group">
