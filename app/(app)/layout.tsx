@@ -18,7 +18,7 @@ export default async function AppLayout({ children }: { children: React.ReactNod
 
   const counts = viewer.user ? await getUserLibraryCounts(viewer.user.id) : null;
   const workspaceState = await getViewerWorkspaces();
-  const workspaceItems = workspaceState.memberships.flatMap((membership) =>
+  const membershipItems = workspaceState.memberships.flatMap((membership) =>
     membership.workspaces
       ? [
           {
@@ -30,6 +30,19 @@ export default async function AppLayout({ children }: { children: React.ReactNod
         ]
       : [],
   );
+  const workspaceItems = viewer.user
+    ? membershipItems.some((item) => item.slug === 'entertainment')
+      ? membershipItems
+      : [
+          {
+            slug: 'entertainment',
+            name: 'Entertainment',
+            kind: 'entertainment' as const,
+            role: 'member' as const,
+          },
+          ...membershipItems,
+        ]
+    : [];
 
   const shellViewer: ShellViewer = {
     configured: viewer.configured,
